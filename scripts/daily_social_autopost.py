@@ -19,6 +19,8 @@ import urllib.request
 import urllib.error
 from datetime import datetime, timezone
 
+import utils.transport
+import utils.session
 OFFICIAL_LAUNCH_OVERVIEW_POST = {
     "slot": "PINNED OFFICIAL OVERVIEW — What NaijaGateway Is All About",
     "acronym": "NAIJAGATEWAY",
