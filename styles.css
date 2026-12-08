@@ -94,6 +94,9 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  max-width: 100%;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -101,6 +104,8 @@ body {
   background-color: var(--bg-page);
   color: var(--text-primary);
   line-height: 1.55;
+  overflow-x: clip;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
   transition: background-color var(--transition), color var(--transition);
 }
@@ -1308,7 +1313,7 @@ body {
 
 .portals-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
   gap: 18px;
 }
 
@@ -2558,7 +2563,7 @@ body {
 
 .social-accounts-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
   gap: 14px;
 }
 
@@ -2968,30 +2973,529 @@ body {
   gap: 12px;
 }
 
-/* Responsive Breakpoints */
+/* ==========================================================================
+   Standalone /admin Portal Styles (Login, Shell, Cloud Autopilot & Agency Directory)
+   ========================================================================== */
+.admin-page-body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-page);
+}
+
+.admin-login-page {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px;
+  background:
+    radial-gradient(circle at top left, rgba(0, 135, 81, 0.14), transparent 45%),
+    radial-gradient(circle at bottom right, rgba(2, 132, 199, 0.12), transparent 45%),
+    var(--bg-page);
+}
+
+.admin-login-card {
+  width: 100%;
+  max-width: 460px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 32px 28px;
+  box-shadow: var(--shadow-lg);
+}
+
+.admin-login-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.admin-login-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--ng-green-50);
+  border: 1px solid var(--ng-green-200);
+  color: var(--ng-green-700);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.admin-login-head {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.admin-login-head h1 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.admin-login-head p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.admin-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.admin-login-form .form-group label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text-primary);
+}
+
+.admin-login-form input[type="email"],
+.admin-login-form input[type="password"],
+.admin-login-form input[type="text"] {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-color);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: var(--transition);
+}
+
+.admin-login-form input:focus {
+  outline: none;
+  border-color: var(--ng-green-600);
+  box-shadow: 0 0 0 3px rgba(0, 135, 81, 0.14);
+}
+
+.password-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 10px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+.admin-login-error {
+  background: var(--urgent-red-50);
+  border: 1px solid var(--urgent-red-200);
+  color: var(--urgent-red-700);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.admin-login-footer {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.admin-login-footer a {
+  color: var(--ng-green-600);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.admin-login-footer a:hover {
+  text-decoration: underline;
+}
+
+.admin-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg-header);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+  padding: 12px 0;
+}
+
+.admin-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.admin-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.admin-shell {
+  flex: 1;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 20px 20px 56px;
+}
+
+.admin-shell-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.admin-shell-body {
+  padding: 22px 24px;
+}
+
+/* Cloud 3x Daily Unattended Autopilot Panel */
+.cloud-autopilot-card {
+  background: linear-gradient(135deg, rgba(0, 135, 81, 0.08), rgba(2, 132, 199, 0.06));
+  border: 1.5px solid var(--ng-green-600);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+
+.cloud-endpoints-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.cloud-endpoint-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cloud-endpoint-box code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  word-break: break-all;
+  background: var(--bg-surface-subtle);
+  padding: 5px 8px;
+  border-radius: 6px;
+  color: var(--ng-green-700);
+}
+
+/* Verified Agency Social Handles Directory */
+.agency-policy-notice {
+  background: var(--accent-blue-bg);
+  border: 1px solid rgba(2, 132, 199, 0.3);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  font-size: 0.83rem;
+  color: var(--text-primary);
+}
+
+.agency-outreach-box {
+  background: var(--bg-page);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+.agency-directory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 14px;
+}
+
+.agency-handle-card {
+  background: var(--bg-page);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.agency-handle-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.agency-handle-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.agency-social-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.agency-social-chip:hover {
+  border-color: var(--ng-green-600);
+  color: var(--ng-green-600);
+  background: var(--ng-green-50);
+}
+
+/* ==========================================================================
+   Comprehensive Responsive Breakpoints (All Devices: 320px -> 1920px+)
+   ========================================================================== */
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1360px;
+  }
+}
+
+@media (max-width: 1080px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .header-actions {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .category-nav-wrapper {
+    top: 104px;
+  }
+}
+
 @media (max-width: 860px) {
   .poster-studio-body,
   .automation-settings-grid,
   .queue-slot-card,
   .pending-submission-card,
-  .pending-edit-grid,
-  .admin-kpi-bar {
+  .pending-edit-grid {
     grid-template-columns: 1fr;
+  }
+
+  .admin-kpi-bar {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 12px 16px;
+  }
+
+  .queue-slot-actions,
+  .pending-sub-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .socials-strip-header,
+  .news-section-header,
+  .directory-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
   }
 }
 
 @media (max-width: 768px) {
+  .site-header {
+    padding: 10px 0;
+  }
+
+  .security-banner {
+    font-size: 0.75rem;
+    padding: 8px 0;
+  }
+
+  .security-banner-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .security-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .audience-switch {
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .audience-switch::-webkit-scrollbar {
+    display: none;
+  }
+
+  .audience-btn {
+    flex-shrink: 0;
+    padding: 8px 11px;
+    font-size: 0.78rem;
+    min-height: 36px;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .btn-poster-hub,
+  .btn-secondary,
+  .btn-primary {
+    min-height: 40px;
+  }
+
+  /* Avoid double-sticky overlap on mobile screens */
+  .category-nav-wrapper {
+    position: relative;
+    top: 0;
+    padding: 8px 0 10px;
+  }
+
+  .ticker-inner {
+    gap: 8px;
+  }
+
+  .ticker-badge {
+    font-size: 0.66rem;
+    padding: 3px 8px;
+  }
+
+  .ticker-view-all {
+    display: none;
+  }
+
+  .hero-section {
+    padding: 28px 0 24px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.55rem, 6.2vw, 2.2rem);
+    line-height: 1.18;
+  }
+
+  .hero-subtitle {
+    font-size: 0.92rem;
+  }
+
+  .search-input {
+    font-size: 16px;
+    padding: 13px 40px 13px 42px;
+  }
+
+  .search-shortcut {
+    display: none;
+  }
+
+  .quick-tags {
+    justify-content: flex-start;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .quick-tags::-webkit-scrollbar {
+    display: none;
+  }
+
+  .quick-tag,
+  .quick-tags-label {
+    flex-shrink: 0;
+  }
+
+  .news-source-filters {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .news-source-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .source-pill,
+  .source-filter-label {
+    flex-shrink: 0;
+  }
+
+  .toolbar-controls {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .toolbar-select {
+    width: 100%;
+    min-height: 40px;
+    font-size: 16px;
+  }
+
   .modal-guides-grid,
   .modal-facts-grid,
   .form-row,
-  .footer-inner {
+  .footer-inner,
+  .info-grid,
+  .urgent-strip-grid,
+  .category-news-grid,
+  .official-channels-grid {
     grid-template-columns: 1fr;
   }
 
   .hero-stats {
-    flex-direction: column;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px 14px;
     width: 100%;
+    padding: 12px 14px;
+    text-align: left;
   }
 
   .stat-divider {
@@ -3003,13 +3507,110 @@ body {
     grid-template-columns: 1fr;
   }
 
+  .card-deadline-banner,
+  .verified-url-box {
+    flex-wrap: wrap;
+  }
+
+  .url-code {
+    word-break: break-all;
+  }
+
+  .modal-overlay {
+    padding: 10px;
+    align-items: flex-end;
+  }
+
+  .modal-card {
+    max-height: 94vh;
+    border-radius: 18px 18px 14px 14px;
+  }
+
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding: 14px 16px;
+  }
+
   .modal-footer {
     flex-direction: column-reverse;
     align-items: stretch;
+    gap: 10px;
+  }
+
+  .modal-footer-left {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
   }
 
   .btn-launch-large {
     justify-content: center;
+    width: 100%;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .admin-shell {
+    padding: 12px 12px 40px;
+  }
+
+  .admin-shell-body {
+    padding: 16px 14px;
+  }
+
+  .command-tabs-bar {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 14px;
+  }
+
+  .site-logo-img {
+    width: 38px;
+    height: 38px;
+  }
+
+  .brand-name {
+    font-size: 1.12rem;
+  }
+
+  .brand-tagline {
+    font-size: 0.67rem;
+  }
+
+  .header-actions > .btn-poster-hub,
+  .header-actions > .btn-secondary {
+    flex: 1 1 calc(50% - 28px);
+    padding: 8px 10px;
+    font-size: 0.78rem;
+  }
+
+  .portal-card {
+    padding: 16px;
+  }
+
+  .social-buttons-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .admin-kpi-bar {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .admin-login-card {
+    padding: 24px 18px;
   }
 }
 

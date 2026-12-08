@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Login — NaijaGateway Control Center</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="admin-page-body" data-page="admin">
+
+  <!-- ========================================================================
+       VIEW 1: Dedicated Private Admin Sign-In Gate (/admin)
+       ======================================================================== -->
+  <main id="adminLoginGate" class="admin-login-page">
+    <section class="admin-login-card" aria-labelledby="adminLoginHeading">
+      <div class="admin-login-brand">
+        <img src="logo.png" alt="NaijaGateway Official Logo" class="site-logo-img" width="46" height="46" />
+        <div class="brand-text">
+          <span class="brand-name">Naija<span class="brand-accent">Gateway</span></span>
+          <span class="brand-tagline">Private Administration Console</span>
+        </div>
+      </div>
+
+      <div class="admin-login-head">
+        <span class="admin-login-badge">🛡️ RESTRICTED ACCESS &bull; /admin</span>
+        <h1 id="adminLoginHeading">Admin Sign In</h1>
+        <p>Sign in with your administrator credentials to manage portals, daily news, and hands-free 3x daily social auto-posting.</p>
+      </div>
+
+      <div id="adminLoginError" class="admin-login-error hidden" role="alert">
+        Invalid admin email or password. Please try again.
+      </div>
+
+      <form id="adminDedicatedLoginForm" class="admin-login-form" autocomplete="on">
+        <div class="form-group">
+          <label for="adminLoginEmail">Administrator Email</label>
+          <input
+            type="email"
+            id="adminLoginEmail"
+            name="email"
+            placeholder="naijagateway.ng@gmail.com"
+            autocomplete="username"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="adminLoginPassword">Administrator Password</label>
+          <div class="password-input-wrap">
+            <input
+              type="password"
+              id="adminLoginPassword"
+              name="password"
+              placeholder="Enter admin password"
+              autocomplete="current-password"
+              required
+            />
+            <button type="button" id="toggleAdminPasswordBtn" class="password-toggle-btn" aria-label="Show or hide password">
+              Show
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; padding: 12px 16px; font-size: 0.92rem;">
+          🔐 Sign In to Admin Console &rarr;
+        </button>
+      </form>
+
+      <div class="admin-login-footer">
+        <a href="/">&larr; Return to NaijaGateway.ng</a>
+        <span>Powered by <strong>G.Rock</strong></span>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       VIEW 2: Authenticated Full-Page Admin Control Center
+       ======================================================================== -->
+  <div id="adminAuthenticatedApp" class="hidden">
+    <header class="admin-topbar">
+      <div class="container admin-topbar-inner">
+        <a href="/admin" class="brand-logo" aria-label="NaijaGateway Admin Home">
+          <div class="logo-mark">
+            <img src="logo.png" alt="NaijaGateway Logo" class="site-logo-img" width="40" height="40" />
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Naija<span class="brand-accent">Gateway</span> <small style="font-size:0.72rem; color:var(--ng-green-600); font-weight:800;">ADMIN</small></span>
+            <span class="brand-tagline" id="adminSignedInEmailLabel">Signed in as naijagateway.ng@gmail.com</span>
+          </div>
+        </a>
+
+        <div class="admin-topbar-actions">
+          <span class="status-pill status-online">
+            <span class="status-dot"></span> Hands-Free Autopilot Ready
+          </span>
+          <a href="/" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            🌐 View Public Site &nearr;
+          </a>
+          <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="Toggle dark mode" title="Toggle Light/Dark Mode">
+            <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+          <button type="button" id="adminSignOutBtn" class="btn-reject">
+            🚪 Sign Out
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-shell">
+      <div class="admin-shell-card">
+        <!-- Admin Top KPI Summary Bar -->
+        <div class="admin-kpi-bar">
+          <div class="admin-kpi-item">
+            <span class="admin-kpi-num" id="adminKpiPending">0</span>
+            <span class="admin-kpi-label">⏳ Pending Portal Approvals</span>
+          </div>
+          <div class="admin-kpi-item">
+            <span class="admin-kpi-num" id="adminKpiLivePortals">37</span>
+            <span class="admin-kpi-label">✅ Live Verified Portals</span>
+          </div>
+          <div class="admin-kpi-item">
+            <span class="admin-kpi-num" id="adminKpiClosingSoon">9</span>
+            <span class="admin-kpi-label">🚨 Red Alert Deadlines (&le;5d)</span>
+          </div>
+          <div class="admin-kpi-item">
+            <span class="admin-kpi-num" id="adminKpiNewsCount">19</span>
+            <span class="admin-kpi-label">📰 Active News Headlines</span>
+          </div>
+        </div>
+
+        <!-- Primary Admin Navigation Tabs -->
+        <div class="command-tabs-bar" role="tablist" aria-label="Admin sections">
+          <button type="button" class="admin-tab active" data-admin-tab="approvals">
+            📥 1. Pending Portals (<span id="adminTabPendingCount">0</span>)
+          </button>
+          <button type="button" class="admin-tab" data-admin-tab="portals">
+            🗂️ 2. Live Portals &amp; Deadlines
+          </button>
+          <button type="button" class="admin-tab" data-admin-tab="news">
+            📰 3. Category News Desk
+          </button>
+          <button type="button" class="admin-tab" data-admin-tab="social">
+            🤖 4. 3x Daily Auto-Poster
+          </button>
+          <button type="button" class="admin-tab" data-admin-tab="agencies">
+            🏛️ 5. Verified Agency Handles
+          </button>
+          <button type="button" class="admin-tab" data-admin-tab="features">
+            🎛️ 6. Site Features &amp; Security
+          </button>
+        </div>
+
+        <div class="admin-shell-body">
+          <!-- TAB 1: Pending Portal Submissions Queue -->
+          <section class="admin-tab-panel" id="adminPanel-approvals">
+            <div class="cmd-panel-intro">
+              <div>
+                <h2 class="poster-studio-heading">Unverified / Unknown Domain Submissions Queue</h2>
+                <p class="poster-studio-sub">
+                  <strong>Smart Auto-Verification Active:</strong> Any submission from a verified official Nigerian domain (<code>.gov.ng</code>, <code>.mil.ng</code>, <code>.edu.ng</code>, <code>.org.ng</code>, or statutory institution whitelist) publishes automatically. Only unverified links stay here for manual review.
+                </p>
+              </div>
+              <div class="brand-kit-actions">
+                <button type="button" class="btn-primary" id="approveAllPendingPortalsBtn">
+                  ✅ Approve All Pending Submissions
+                </button>
+              </div>
+            </div>
+            <div id="adminPendingList" class="admin-submissions-list"></div>
+          </section>
+
+          <!-- TAB 2: Manage Live Portals & Deadlines -->
+          <section class="admin-tab-panel hidden" id="adminPanel-portals">
+            <div class="cmd-panel-intro">
+              <div>
+                <h2 class="poster-studio-heading">Manage Live Portals &amp; Red Closing-Soon Alerts</h2>
+                <p class="poster-studio-sub">
+                  Update the <strong>Days Left</strong> countdown for any portal (1–5 days automatically activates the <strong>🚨 Red Closing Soon Tag</strong>), toggle <strong>Diaspora Ready</strong>, or remove outdated listings.
+                </p>
+              </div>
+              <div class="brand-kit-actions">
+                <input
+                  type="search"
+                  id="adminPortalFilterInput"
+                  class="toolbar-select"
+                  placeholder="Filter portals by name or acronym..."
+                  style="min-width: 240px;"
+                />
+              </div>
+            </div>
+
+            <div class="admin-table-wrapper">
+              <table class="admin-portals-table">
+                <thead>
+                  <tr>
+                    <th>Agency / Portal Title</th>
+                    <th>Category</th>
+                    <th>Days to Deadline (&le;5 = Red Tag)</th>
+                    <th>Status Label</th>
+                    <th>Diaspora</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminPortalsTableBody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- TAB 3: Daily Verified Category News -->
+          <section class="admin-tab-panel hidden" id="adminPanel-news">
+            <div class="automation-settings-grid">
+              <div class="guide-panel">
+                <h3 class="guide-heading">📰 Publish New Daily Category Headline</h3>
+                <form id="adminAddNewsForm" class="suggest-form">
+                  <div class="form-group">
+                    <label for="adminNewsHeadline">News Headline *</label>
+                    <input type="text" id="adminNewsHeadline" required placeholder="e.g., NELFUND opens student loan application portal for 2026/2027 academic session" />
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="adminNewsCategory">Target Category *</label>
+                      <select id="adminNewsCategory" required>
+                        <option value="identity">🛂 Identity, Passport &amp; Voters</option>
+                        <option value="education">🎓 Education, Scholarships &amp; NYSC</option>
+                        <option value="finance">🏠 Loans, House Mortgages &amp; Grants</option>
+                        <option value="security">🛡️ Military, Paramilitary &amp; Security</option>
+                        <option value="transport">🚗 Driving License &amp; Vehicles</option>
+                        <option value="health">🏥 Health Insurance &amp; Medical</option>
+                        <option value="business">💼 Business, Tax &amp; Pensions</option>
+                        <option value="sports">⚽ Sports, Youth &amp; Institutes</option>
+                        <option value="diaspora">🌍 Diaspora &amp; Consular</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="adminNewsSource">Trusted Media Source *</label>
+                      <select id="adminNewsSource" required>
+                        <option value="Punch Newspaper">Punch Newspaper</option>
+                        <option value="TVC News">TVC News</option>
+                        <option value="NTA News">NTA News</option>
+                        <option value="Daily Times">Daily Times</option>
+                        <option value="BBC News Nigeria">BBC News Nigeria</option>
+                        <option value="CNN Africa">CNN Africa</option>
+                        <option value="Channels TV">Channels TV</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="adminNewsUrl">Article / Source URL *</label>
+                    <input type="url" id="adminNewsUrl" value="https://punchng.com" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="adminNewsSummary">Brief Summary *</label>
+                    <textarea id="adminNewsSummary" rows="3" required placeholder="Write a 1-2 sentence verified summary for citizens..."></textarea>
+                  </div>
+                  <button type="submit" class="btn-primary">📢 Publish News to Category &amp; Live Ticker</button>
+                </form>
+              </div>
+
+              <div class="guide-panel">
+                <h3 class="guide-heading">📋 Live Category News Feed (<span id="adminNewsListCount">19</span>)</h3>
+                <div id="adminManageNewsList" class="admin-news-manage-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 4: Hands-Free 3x Daily Social Media Auto-Poster -->
+          <section class="admin-tab-panel hidden" id="adminPanel-social">
+            <!-- Cloud Serverless Hands-Free Autopilot Banner -->
+            <div class="cloud-autopilot-card">
+              <div class="cmd-panel-intro" style="margin-bottom: 10px;">
+                <div>
+                  <span class="status-pill status-online" id="autopilotStatusPill">
+                    <span class="status-dot"></span> Hands-Free Cloud Auto-Poster (/api/autopost)
+                  </span>
+                  <h2 class="poster-studio-heading" style="margin-top: 6px;">Zero-Approval 3x Daily Cloud Auto-Posting (08:00, 13:00 &amp; 18:00 WAT)</h2>
+                  <p class="poster-studio-sub">
+                    Add your platform API tokens once in <strong>Vercel Project Settings &rarr; Environment Variables</strong>. The serverless endpoint <code>/api/autopost</code> automatically publishes with hosted posters 3 times every day without requiring manual approval.
+                  </p>
+                </div>
+                <div class="brand-kit-actions">
+                  <button type="button" class="btn-primary" id="triggerCloudAutopostNowBtn">
+                    ⚡ Trigger Cloud Auto-Post Now
+                  </button>
+                </div>
+              </div>
+
+              <div class="cloud-endpoints-grid">
+                <div class="cloud-endpoint-box">
+                  <strong>🌅 08:00 AM WAT — Morning Urgent Deadlines</strong>
+                  <small style="color:var(--text-muted);">Scheduled automatically via Vercel Cron (<code>0 7 * * *</code> UTC)</small>
+                  <code id="cloudUrlMorning">https://www.naijagateway.ng/api/autopost?slot=morning</code>
+                  <button type="button" class="btn-copy-url" data-copy-text="https://www.naijagateway.ng/api/autopost?slot=morning">Copy Endpoint</button>
+                </div>
+                <div class="cloud-endpoint-box">
+                  <strong>☀️ 01:00 PM WAT — Midday Civic &amp; News Digest</strong>
+                  <small style="color:var(--text-muted);">Trigger at <code>12:00 UTC</code> daily (free cron-job.org / GitHub Actions)</small>
+                  <code id="cloudUrlMidday">https://www.naijagateway.ng/api/autopost?slot=midday</code>
+                  <button type="button" class="btn-copy-url" data-copy-text="https://www.naijagateway.ng/api/autopost?slot=midday">Copy Endpoint</button>
+                </div>
+                <div class="cloud-endpoint-box">
+                  <strong>🌆 06:00 PM WAT — Evening Portal Spotlight</strong>
+                  <small style="color:var(--text-muted);">Trigger at <code>17:00 UTC</code> daily (free cron-job.org / GitHub Actions)</small>
+                  <code id="cloudUrlEvening">https://www.naijagateway.ng/api/autopost?slot=evening</code>
+                  <button type="button" class="btn-copy-url" data-copy-text="https://www.naijagateway.ng/api/autopost?slot=evening">Copy Endpoint</button>
+                </div>
+              </div>
+
+              <p style="margin-top: 10px; font-size: 0.78rem; color: var(--text-secondary);">
+                <strong>Supported Vercel Env Vars:</strong>
+                <code>TELEGRAM_BOT_TOKEN</code>, <code>TELEGRAM_CHAT_ID</code>,
+                <code>FACEBOOK_PAGE_ID</code>, <code>FACEBOOK_PAGE_ACCESS_TOKEN</code>,
+                <code>INSTAGRAM_ACCOUNT_ID</code>, <code>LINKEDIN_ACCESS_TOKEN</code>, <code>LINKEDIN_ORG_URN</code>,
+                <code>X_API_KEY</code>, <code>X_API_SECRET</code>, <code>X_ACCESS_TOKEN</code>, <code>X_ACCESS_SECRET</code>,
+                <code>SOCIAL_OMNICHANNEL_WEBHOOK_URL</code> (Make/Zapier/Buffer for TikTok &amp; WhatsApp), and optional <code>CRON_SECRET</code>.
+              </p>
+            </div>
+
+            <!-- Sub-Tabs for Social Management -->
+            <div class="command-tabs-bar" style="margin-bottom: 16px; border-radius: 10px; border: 1px solid var(--border-color);">
+              <button type="button" class="cmd-tab active" data-cmd-tab="channels">
+                🌐 Official Channels (7) &amp; Launch Poster
+              </button>
+              <button type="button" class="cmd-tab" data-cmd-tab="queue">
+                📅 Today's 3x Queue &amp; Dispatch Log
+              </button>
+              <button type="button" class="cmd-tab" data-cmd-tab="automation">
+                ⚙️ Browser Webhook &amp; Telegram Keys
+              </button>
+            </div>
+
+            <!-- SUB-PANEL 1: Channels & Launch Poster -->
+            <div class="cmd-tab-panel" id="cmdPanel-channels">
+              <div class="cmd-panel-intro">
+                <div>
+                  <h3 class="poster-studio-heading">NaijaGateway Official Social Media Ecosystem</h3>
+                  <p class="poster-studio-sub">
+                    Manage all 7 official handles, download official brand assets, or broadcast the official launch poster.
+                  </p>
+                </div>
+                <div class="brand-kit-actions">
+                  <button type="button" class="btn-secondary" id="downloadBrandAvatarBtn">
+                    🖼️ Download Profile Logo (PNG)
+                  </button>
+                  <button type="button" class="btn-secondary" id="downloadBrandBannerBtn">
+                    🏞️ Download Cover Banner (PNG)
+                  </button>
+                </div>
+              </div>
+
+              <canvas id="brandKitCanvas" width="1500" height="500" class="hidden"></canvas>
+
+              <div class="platform-launch-showcase">
+                <div class="launch-poster-thumb-wrap">
+                  <img src="launch-poster.jpg" alt="NaijaGateway Official Platform Overview Poster" class="launch-poster-img" />
+                  <div class="launch-poster-actions">
+                    <a href="launch-poster.jpg" download="NaijaGateway-Official-Platform-Poster.jpg" class="btn-primary" style="flex:1; text-align:center;">
+                      ⬇️ Download Launch Poster
+                    </a>
+                    <button type="button" class="btn-secondary" id="openCustomAboutCanvasPosterBtn">
+                      🎨 Customize in Poster Studio
+                    </button>
+                  </div>
+                </div>
+                <div class="launch-caption-column">
+                  <div class="queue-slot-header">
+                    <span class="red-alert-badge-pulse" style="background:var(--ng-green-600);">🇳🇬 OFFICIAL PLATFORM OVERVIEW POST</span>
+                    <strong>"What NaijaGateway Is All About" — Ready for All 7 Platforms</strong>
+                  </div>
+                  <textarea id="officialPlatformLaunchCaption" rows="8" class="caption-textarea" style="width:100%; margin:8px 0;"></textarea>
+                  <div class="launch-broadcast-bar">
+                    <button type="button" class="btn-copy-url" id="copyLaunchCaptionBtn">📋 Copy Launch Post</button>
+                    <button type="button" class="btn-primary" id="broadcastLaunchPostAllBtn">
+                      🚀 Broadcast to All Enabled Platforms
+                    </button>
+                  </div>
+                  <div class="social-buttons-grid" style="margin-top:10px;">
+                    <a href="#" id="launchShareWhatsApp" target="_blank" rel="noopener noreferrer" class="social-btn social-whatsapp">🟢 WhatsApp</a>
+                    <a href="#" id="launchShareTwitter" target="_blank" rel="noopener noreferrer" class="social-btn social-twitter">𝕏 Post on X</a>
+                    <a href="#" id="launchShareFacebook" target="_blank" rel="noopener noreferrer" class="social-btn social-facebook">🔵 Facebook</a>
+                    <a href="#" id="launchShareTelegram" target="_blank" rel="noopener noreferrer" class="social-btn social-telegram">✈️ Telegram</a>
+                    <a href="#" id="launchShareLinkedIn" target="_blank" rel="noopener noreferrer" class="social-btn social-linkedin">🔗 LinkedIn</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="social-accounts-grid" id="socialAccountsManagerGrid"></div>
+            </div>
+
+            <!-- SUB-PANEL 2: Today's Queue & Dispatch Log -->
+            <div class="cmd-tab-panel hidden" id="cmdPanel-queue">
+              <div class="cmd-panel-intro">
+                <div>
+                  <h3 class="poster-studio-heading">Today's Automated Multi-Channel Broadcast Queue</h3>
+                  <p class="poster-studio-sub">
+                    Morning Urgent Deadlines (08:00 WAT), Midday News Digest (13:00 WAT), and Evening Portal Spotlight (18:00 WAT).
+                  </p>
+                </div>
+                <div class="queue-global-actions">
+                  <button type="button" class="btn-secondary" id="regenerateDailyQueueBtn">
+                    🔄 Refresh Today's Queue
+                  </button>
+                  <button type="button" class="btn-primary" id="runAllDailyPostsNowBtn">
+                    🚀 Auto-Post All Queued Slots Now
+                  </button>
+                </div>
+              </div>
+
+              <div class="daily-queue-list" id="dailyAutoPostQueueList"></div>
+
+              <div class="dispatch-log-box">
+                <div class="dispatch-log-header">
+                  <strong>📡 Live Auto-Post Activity &amp; Dispatch Log</strong>
+                  <button type="button" class="btn-copy-url" id="clearDispatchLogBtn">Clear Log</button>
+                </div>
+                <div class="dispatch-log-entries" id="dispatchLogEntries"></div>
+              </div>
+            </div>
+
+            <!-- SUB-PANEL 3: Direct Browser Webhook & Telegram Bot Settings -->
+            <div class="cmd-tab-panel hidden" id="cmdPanel-automation">
+              <h3 class="poster-studio-heading">Direct Browser Trigger &amp; Schedule Settings</h3>
+              <p class="poster-studio-sub">
+                Configure your Telegram Bot API token or Omnichannel Webhook (Make.com / Zapier / Buffer / n8n) for instant browser dispatches alongside your cloud <code>/api/autopost</code> schedule.
+              </p>
+
+              <form id="socialAutomationConfigForm" class="suggest-form">
+                <div class="automation-settings-grid">
+                  <div class="guide-panel">
+                    <h3 class="guide-heading">⏰ Daily Autopilot Schedule (WAT / UTC+1)</h3>
+                    <div class="form-group">
+                      <label class="checkbox-label">
+                        <input type="checkbox" id="autoPostMasterEnabled" checked />
+                        <span>Enable Daily Automated Social Media Posting (3x Daily)</span>
+                      </label>
+                    </div>
+                    <div class="form-row" style="margin-top: 10px;">
+                      <div class="form-group">
+                        <label for="slotMorningTime">Morning Deadline Alert:</label>
+                        <input type="time" id="slotMorningTime" value="08:00" />
+                      </div>
+                      <div class="form-group">
+                        <label for="slotMiddayTime">Midday Daily News Digest:</label>
+                        <input type="time" id="slotMiddayTime" value="13:00" />
+                      </div>
+                    </div>
+                    <div class="form-row" style="margin-top: 10px;">
+                      <div class="form-group">
+                        <label for="slotEveningTime">Evening Recruitment Spotlight:</label>
+                        <input type="time" id="slotEveningTime" value="18:00" />
+                      </div>
+                      <div class="form-group">
+                        <label for="autoPostContentRule">Priority Rule:</label>
+                        <select id="autoPostContentRule">
+                          <option value="urgent_first">🚨 Urgent Deadlines (&le;5 Days) + News + Recruitment</option>
+                          <option value="all_categories">Rotate All 9 Categories Equally</option>
+                          <option value="security_education">Focus on Scholarships, NYSC &amp; Security Jobs</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="guide-panel">
+                    <h3 class="guide-heading">🔌 Live API &amp; Webhook Integrations</h3>
+                    <div class="form-group">
+                      <label for="webhookEndpointInput">Omnichannel Webhook URL (Make.com / Zapier / Buffer / n8n):</label>
+                      <input type="url" id="webhookEndpointInput" placeholder="https://hook.eu1.make.com/... or https://hooks.zapier.com/..." />
+                    </div>
+                    <div class="form-row" style="margin-top: 8px;">
+                      <div class="form-group">
+                        <label for="telegramBotTokenInput">Telegram Bot Token (Direct Auto-Post):</label>
+                        <input type="password" id="telegramBotTokenInput" placeholder="123456789:ABCdefGHIjklMNO..." />
+                      </div>
+                      <div class="form-group">
+                        <label for="telegramChatIdInput">Telegram Channel ID:</label>
+                        <input type="text" id="telegramChatIdInput" value="@NaijaGatewayAlerts" placeholder="@NaijaGatewayAlerts" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-footer" style="margin-top: 14px;">
+                  <button type="button" class="btn-secondary" id="testWebhookDispatchBtn">
+                    🧪 Send Test Auto-Post Payload Now
+                  </button>
+                  <button type="submit" class="btn-primary">
+                    💾 Save Automation &amp; Schedule Settings
+                  </button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- TAB 5: Verified Nigerian Agency Official Social Handles Directory (Safe Manual Outreach) -->
+          <section class="admin-tab-panel hidden" id="adminPanel-agencies">
+            <div class="cmd-panel-intro">
+              <div>
+                <h2 class="poster-studio-heading">Verified Nigerian Institutions &amp; Official Social Handles Directory</h2>
+                <p class="poster-studio-sub">
+                  Quick directory of verified official social media profiles for the Nigerian portals linked on NaijaGateway (NNPC, NYSC, NIMC, NIS, INEC, NELFUND, FMBN, Military, Customs, FRSC, NHIA, CAC, FIRS, PenCom, NIDCOM, etc.).
+                </p>
+              </div>
+              <div class="brand-kit-actions">
+                <input
+                  type="search"
+                  id="agencyDirectoryFilterInput"
+                  class="toolbar-select"
+                  placeholder="Search agency (e.g., NYSC, NNPC, NIMC)..."
+                  style="min-width: 240px;"
+                />
+              </div>
+            </div>
+
+            <div class="agency-policy-notice">
+              <strong>🛡️ Account Safety Note:</strong> Automated bulk-following or automated follow-back request bots violate X, Instagram, Facebook, LinkedIn, and TikTok anti-spam policies and can get new official accounts permanently suspended. Use the curated directory below to <strong>follow agencies gradually by hand</strong> and send an authentic partnership introduction message when appropriate.
+            </div>
+
+            <div class="agency-outreach-box">
+              <div class="caption-label-row" style="margin-bottom: 8px;">
+                <label for="agencyOutreachTemplate"><strong>✉️ Official Partnership / Civic Connection Message Template (Manual Outreach)</strong></label>
+                <button type="button" id="copyAgencyOutreachBtn" class="btn-copy-url">📋 Copy Template</button>
+              </div>
+              <textarea id="agencyOutreachTemplate" rows="4" class="caption-textarea" style="width:100%;">Hello Team! We run NaijaGateway (https://www.naijagateway.ng/), a public-service anti-phishing directory that connects Nigerian citizens and diaspora directly to verified official .gov.ng & institutional portals — including yours — with zero fees. We follow your official updates to keep citizens accurately informed and would love to stay connected so we can amplify your verified announcements. Contact: naijagateway.ng@gmail.com | +2347044956858 — Powered by G.Rock</textarea>
+            </div>
+
+            <div id="verifiedAgencyDirectoryGrid" class="agency-directory-grid"></div>
+          </section>
+
+          <!-- TAB 6: Site Features & Admin Security Credentials -->
+          <section class="admin-tab-panel hidden" id="adminPanel-features">
+            <h2 class="poster-studio-heading">Platform Feature Controls &amp; Admin Login Credentials</h2>
+            <p class="poster-studio-sub">
+              Toggle public website sections, update the top anti-phishing announcement, or change your private <code>/admin</code> login email and password.
+            </p>
+
+            <form id="adminFeaturesConfigForm" class="suggest-form">
+              <div class="automation-settings-grid">
+                <div class="guide-panel">
+                  <h3 class="guide-heading">🎛️ Public Website Feature Switches</h3>
+                  <div class="admin-switches-list">
+                    <label class="checkbox-label">
+                      <input type="checkbox" id="featToggleNewsTicker" checked />
+                      <span>Show Top Live Daily News Ticker Bar</span>
+                    </label>
+                    <label class="checkbox-label">
+                      <input type="checkbox" id="featToggleUrgentPanel" checked />
+                      <span>Show Red "Closing Soon (&le;5 Days)" Alert Panel</span>
+                    </label>
+                    <label class="checkbox-label">
+                      <input type="checkbox" id="featToggleNewsDesk" checked />
+                      <span>Show Daily Category News Desk Section</span>
+                    </label>
+                    <label class="checkbox-label">
+                      <input type="checkbox" id="featToggleSocialStrip" checked />
+                      <span>Show Official Social Media Channels Strip</span>
+                    </label>
+                    <label class="checkbox-label">
+                      <input type="checkbox" id="featRequireModeration" checked />
+                      <span>Auto-Publish Verified Domains (<code>.gov.ng</code> / <code>.mil.ng</code> / <code>.edu.ng</code> / <code>.org.ng</code>) &amp; Hold Unknown Links</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="guide-panel">
+                  <h3 class="guide-heading">🔐 Admin Login Credentials &amp; Banner</h3>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="adminNewEmailInput">Admin Login Email:</label>
+                      <input type="email" id="adminNewEmailInput" value="naijagateway.ng@gmail.com" required />
+                    </div>
+                    <div class="form-group">
+                      <label for="adminNewPasswordInput">Admin Login Password:</label>
+                      <input type="password" id="adminNewPasswordInput" placeholder="Leave blank to keep current password" />
+                    </div>
+                  </div>
+                  <div class="form-group" style="margin-top: 8px;">
+                    <label for="adminCustomBannerText">Top Security Banner Message:</label>
+                    <textarea id="adminCustomBannerText" rows="3"></textarea>
+                  </div>
+                  <div class="form-group" style="margin-top: 8px;">
+                    <label>Database Backup / Reset:</label>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                      <button type="button" class="btn-secondary" id="adminExportDataBtn" style="flex: 1;">
+                        ⬇️ Export JSON Backup
+                      </button>
+                      <button type="button" class="btn-secondary" id="adminResetDefaultsBtn" style="flex: 1;">
+                        🔄 Reset Defaults
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-footer" style="margin-top: 14px;">
+                <button type="submit" class="btn-primary">💾 Save &amp; Apply Settings Immediately</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Optional Poster Studio Modal (accessible from Admin "Customize in Poster Studio") -->
+  <div id="posterStudioModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="posterModalTitle">
+    <div class="modal-card modal-poster-studio">
+      <div class="modal-header">
+        <div class="modal-header-meta">
+          <span class="category-pill">🎨 Social Media Broadcast Studio</span>
+          <span class="status-pill">High-Res PNG + Instant Social Share</span>
+        </div>
+        <button type="button" class="modal-close-btn" id="closePosterModalBtn" aria-label="Close poster studio">&times;</button>
+      </div>
+
+      <div class="modal-body poster-studio-body">
+        <div class="poster-preview-column">
+          <div class="canvas-wrapper">
+            <canvas id="recruitmentPosterCanvas" width="1080" height="1080"></canvas>
+          </div>
+          <div class="poster-download-bar">
+            <button type="button" class="btn-primary btn-full" id="downloadPosterPngBtn">
+              <span>Download HD Poster (PNG)</span>
+            </button>
+            <button type="button" class="btn-secondary" id="nativeSharePosterBtn">
+              📤 Share Image File
+            </button>
+          </div>
+        </div>
+        <div class="poster-controls-column">
+          <h2 id="posterModalTitle" class="poster-studio-heading">Job Open &amp; Application Poster Designer</h2>
+          <div class="form-group">
+            <label for="posterPortalSelect">1. Choose Portal:</label>
+            <select id="posterPortalSelect" class="toolbar-select full-width-select"></select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="posterBadgeTypeSelect">2. Headline Tag:</label>
+              <select id="posterBadgeTypeSelect" class="toolbar-select">
+                <option value="auto">Auto-Detect (Recommended)</option>
+                <option value="RECRUITMENT OPEN">🛡️ RECRUITMENT OPEN</option>
+                <option value="APPLICATION OPEN">📢 APPLICATION OPEN</option>
+                <option value="SCHOLARSHIP &amp; LOAN OPEN">🎓 SCHOLARSHIP &amp; LOAN OPEN</option>
+                <option value="CLOSING SOON ALERT">🚨 CLOSING SOON ALERT</option>
+                <option value="OFFICIAL PUBLIC NOTICE">🇳🇬 OFFICIAL PUBLIC NOTICE</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="posterThemeSelect">3. Visual Theme:</label>
+              <select id="posterThemeSelect" class="toolbar-select">
+                <option value="emerald">🇳🇬 Nigerian Civic Emerald</option>
+                <option value="urgent">🚨 Urgent Crimson Red Alert</option>
+                <option value="navy">🛡️ Tactical Navy &amp; Gold</option>
+                <option value="royal">💼 Royal Slate &amp; Cyan</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="caption-label-row">
+              <label for="posterCaptionTextarea">4. Caption:</label>
+              <button type="button" id="copyCaptionBtn" class="btn-copy-url">Copy Caption</button>
+            </div>
+            <textarea id="posterCaptionTextarea" rows="5" class="caption-textarea"></textarea>
+          </div>
+          <div class="social-broadcast-box">
+            <span class="social-broadcast-title">5. Post Straight to Social Media:</span>
+            <div class="social-buttons-grid">
+              <a href="#" id="shareWhatsAppBtn" target="_blank" rel="noopener noreferrer" class="social-btn social-whatsapp">🟢 WhatsApp</a>
+              <a href="#" id="shareTwitterBtn" target="_blank" rel="noopener noreferrer" class="social-btn social-twitter">𝕏 Post on X</a>
+              <a href="#" id="shareFacebookBtn" target="_blank" rel="noopener noreferrer" class="social-btn social-facebook">🔵 Facebook</a>
+              <a href="#" id="shareLinkedInBtn" target="_blank" rel="noopener noreferrer" class="social-btn social-linkedin">🔗 LinkedIn</a>
+              <a href="#" id="shareTelegramBtn" target="_blank" rel="noopener noreferrer" class="social-btn social-telegram">✈️ Telegram</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastNotification" class="toast hidden" role="status" aria-live="polite">
+    <span id="toastMessage">Saved!</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

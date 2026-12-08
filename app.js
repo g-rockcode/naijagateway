@@ -1795,6 +1795,7 @@ function createPortalCardHTML(portal) {
 
 function renderDirectory() {
   const container = document.getElementById("portalsContainer");
+  if (!container) return;
   const emptyState = document.getElementById("emptyState");
   const emptyQuerySpan = document.getElementById("emptySearchQuery");
   const headingEl = document.getElementById("activeCategoryTitle");
@@ -4105,11 +4106,255 @@ let adminSiteConfig = {
   showNewsDesk: true,
   showSocialStrip: true,
   requireModeration: true,
-  requireAdminPin: false,
+  requireAdminPin: true,
+  adminEmail: "naijagateway.ng@gmail.com",
+  adminPassword: "NaijaAdmin@2026",
   adminPin: "2026",
   bannerHtml:
     "Every link on <strong>NaijaGateway</strong> is verified against official <code>.gov.ng</code>, <code>.mil.ng</code>, and statutory domains. Check <strong>Red Closing Alerts</strong> for applications ending within 5 days!"
 };
+
+const VERIFIED_AGENCY_SOCIALS = [
+  {
+    acronym: "NNPC",
+    name: "NNPC Limited (Nigerian National Petroleum Company)",
+    category: "Energy, Careers & Tenders",
+    portalUrl: "https://nnpcgroup.com",
+    handles: [
+      { label: "𝕏 @nnpclimited", url: "https://x.com/nnpclimited" },
+      { label: "📸 @nnpclimited", url: "https://www.instagram.com/nnpclimited/" },
+      { label: "🔗 LinkedIn", url: "https://www.linkedin.com/company/nnpc-limited/" },
+      { label: "🔵 Facebook", url: "https://www.facebook.com/NNPCLimited/" }
+    ]
+  },
+  {
+    acronym: "NYSC",
+    name: "National Youth Service Corps",
+    category: "Education & Youth Service",
+    portalUrl: "https://portal.nysc.org.ng",
+    handles: [
+      { label: "𝕏 @officialnyscng", url: "https://x.com/officialnyscng" },
+      { label: "📸 @officialnyscng", url: "https://www.instagram.com/officialnyscng/" },
+      { label: "🔵 Facebook", url: "https://www.facebook.com/officialnysc/" }
+    ]
+  },
+  {
+    acronym: "NIMC",
+    name: "National Identity Management Commission (NIN)",
+    category: "Identity & Civic",
+    portalUrl: "https://nimc.gov.ng",
+    handles: [
+      { label: "𝕏 @nimc_ng", url: "https://x.com/nimc_ng" },
+      { label: "📸 @nimc_ng", url: "https://www.instagram.com/nimc_ng/" },
+      { label: "🔵 Facebook", url: "https://www.facebook.com/nimc.gov.ng/" }
+    ]
+  },
+  {
+    acronym: "NIS",
+    name: "Nigeria Immigration Service (Passports & Visas)",
+    category: "Passports & Diaspora",
+    portalUrl: "https://immigration.gov.ng",
+    handles: [
+      { label: "𝕏 @nigimmigration", url: "https://x.com/nigimmigration" },
+      { label: "📸 @nigimmigration", url: "https://www.instagram.com/nigimmigration/" },
+      { label: "🔵 Facebook", url: "https://www.facebook.com/nigimmigration/" }
+    ]
+  },
+  {
+    acronym: "INEC",
+    name: "Independent National Electoral Commission",
+    category: "Voter Registration (CVR)",
+    portalUrl: "https://cvr.inecnigeria.org",
+    handles: [
+      { label: "𝕏 @inecnigeria", url: "https://x.com/inecnigeria" },
+      { label: "📸 @inecnigeria", url: "https://www.instagram.com/inecnigeria/" },
+      { label: "🔵 Facebook", url: "https://www.facebook.com/inecnigeria/" }
+    ]
+  },
+  {
+    acronym: "NELFUND",
+    name: "Nigerian Education Loan Fund",
+    category: "Student Loans & Education",
+    portalUrl: "https://nelf.gov.ng",
+    handles: [
+      { label: "𝕏 @NELFUND", url: "https://x.com/NELFUND" },
+      { label: "📸 @nelfund", url: "https://www.instagram.com/nelfund/" },
+      { label: "🔗 LinkedIn", url: "https://www.linkedin.com/company/nelfund/" }
+    ]
+  },
+  {
+    acronym: "FMBN",
+    name: "Federal Mortgage Bank of Nigeria",
+    category: "House Mortgages & NHF",
+    portalUrl: "https://www.fmbn.gov.ng",
+    handles: [
+      { label: "𝕏 @FMBN_Nigeria", url: "https://x.com/FMBN_Nigeria" },
+      { label: "📸 @fmbn_nigeria", url: "https://www.instagram.com/fmbn_nigeria/" },
+      { label: "🔗 LinkedIn", url: "https://www.linkedin.com/company/federal-mortgage-bank-of-nigeria/" }
+    ]
+  },
+  {
+    acronym: "NA",
+    name: "Nigerian Army",
+    category: "Military & Defence Recruitment",
+    portalUrl: "https://recruitment.army.mil.ng",
+    handles: [
+      { label: "𝕏 @HQNigerianArmy", url: "https://x.com/HQNigerianArmy" },
+      { label: "📸 @hqnigerianarmy", url: "https://www.instagram.com/hqnigerianarmy/" },
+      { label: "🔵 Facebook", url: "https://www.facebook.com/NigerianArmy/" }
+    ]
+  },
+  {
+    acronym: "NN",
+    name: "Nigerian Navy",
+    category: "Military & Maritime Defence",
+    portalUrl: "https://www.joinnigeriannavy.com",
+    handles: [
+      { label: "𝕏 @NigerianNavy", url: "https://x.com/NigerianNavy" },
+      { label: "📸 @nigeriannavyhq", url: "https://www.instagram.com/nigeriannavyhq/" },
+      { label: "🔵 Facebook", url: "https://www.facebook.com/NigerianNavyOfficial/" }
+    ]
+  },
+  {
+    acronym: "NAF",
+    name: "Nigerian Air Force",
+    category: "Military & Aviation Defence",
+    portalUrl: "https://nafrecruitment.airforce.mil.ng",
+    handles: [
+      { label: "𝕏 @NigAirForce", url: "https://x.com/NigAirForce" },
+      { label: "📸 @nigairforce", url: "https://www.instagram.com/nigairforce/" },
+      { label: "🔵 Facebook", url: "https://www.facebook.com/hqnigerianairforce/" }
+    ]
+  },
+  {
+    acronym: "NCS",
+    name: "Nigeria Customs Service",
+    category: "Paramilitary, Trade & Recruitment",
+    portalUrl: "https://customs.gov.ng",
+    handles: [
+      { label: "𝕏 @CustomsNG", url: "https://x.com/CustomsNG" },
+      { label: "📸 @officialcustomsng", url: "https://www.instagram.com/officialcustomsng/" },
+      { label: "🔵 Facebook", url: "https://www.facebook.com/customsng/" }
+    ]
+  },
+  {
+    acronym: "NSCDC",
+    name: "Nigeria Security & Civil Defence Corps",
+    category: "Paramilitary & Recruitment",
+    portalUrl: "https://nscdc.gov.ng",
+    handles: [
+      { label: "𝕏 @official_NSCDC", url: "https://x.com/official_NSCDC" },
+      { label: "🔵 Facebook", url: "https://www.facebook.com/officialNSCDC/" }
+    ]
+  },
+  {
+    acronym: "FRSC",
+    name: "Federal Road Safety Corps",
+    category: "Driver's License & Road Safety",
+    portalUrl: "https://www.nigeriadriverslicence.org",
+    handles: [
+      { label: "𝕏 @FRSCNigeria", url: "https://x.com/FRSCNigeria" },
+      { label: "📸 @frscnigeria", url: "https://www.instagram.com/frscnigeria/" },
+      { label: "🔵 Facebook", url: "https://www.facebook.com/FRSCNigeria/" }
+    ]
+  },
+  {
+    acronym: "NHIA",
+    name: "National Health Insurance Authority",
+    category: "Health Insurance & Medical",
+    portalUrl: "https://www.nhia.gov.ng",
+    handles: [
+      { label: "𝕏 @NhiaNigeria", url: "https://x.com/NhiaNigeria" },
+      { label: "🔵 Facebook", url: "https://www.facebook.com/NHIANigeria/" }
+    ]
+  },
+  {
+    acronym: "NAFDAC",
+    name: "NAFDAC Nigeria",
+    category: "Food & Drug Verification",
+    portalUrl: "https://www.nafdac.gov.ng",
+    handles: [
+      { label: "𝕏 @NafdacAgency", url: "https://x.com/NafdacAgency" },
+      { label: "📸 @nafdac_ng", url: "https://www.instagram.com/nafdac_ng/" },
+      { label: "🔵 Facebook", url: "https://www.facebook.com/NafdacAgency/" }
+    ]
+  },
+  {
+    acronym: "CAC",
+    name: "Corporate Affairs Commission",
+    category: "Business Registration & Tax",
+    portalUrl: "https://pre.cac.gov.ng",
+    handles: [
+      { label: "𝕏 @cacnigeria1", url: "https://x.com/cacnigeria1" },
+      { label: "📸 @cacnigeria", url: "https://www.instagram.com/cacnigeria/" },
+      { label: "🔵 Facebook", url: "https://www.facebook.com/cacnigeria/" }
+    ]
+  },
+  {
+    acronym: "FIRS",
+    name: "Federal Inland Revenue Service",
+    category: "TaxPro Max & TIN",
+    portalUrl: "https://taxpromax.firs.gov.ng",
+    handles: [
+      { label: "𝕏 @firsNigeria", url: "https://x.com/firsNigeria" },
+      { label: "📸 @firsnigeria", url: "https://www.instagram.com/firsnigeria/" },
+      { label: "🔗 LinkedIn", url: "https://www.linkedin.com/company/federal-inland-revenue-service-firs-/" }
+    ]
+  },
+  {
+    acronym: "PENCOM",
+    name: "National Pension Commission",
+    category: "Pensions & Retirement",
+    portalUrl: "https://www.pencom.gov.ng",
+    handles: [
+      { label: "𝕏 @PenComNig", url: "https://x.com/PenComNig" },
+      { label: "📸 @pencomnig", url: "https://www.instagram.com/pencomnig/" },
+      { label: "🔗 LinkedIn", url: "https://www.linkedin.com/company/national-pension-commission/" }
+    ]
+  },
+  {
+    acronym: "NIDCOM",
+    name: "Nigerians in Diaspora Commission",
+    category: "Diaspora & Consular Services",
+    portalUrl: "https://nidcom.gov.ng",
+    handles: [
+      { label: "𝕏 @nidcom_gov", url: "https://x.com/nidcom_gov" },
+      { label: "📸 @nidcom_gov", url: "https://www.instagram.com/nidcom_gov/" },
+      { label: "🔵 Facebook", url: "https://www.facebook.com/nidcom.gov/" }
+    ]
+  },
+  {
+    acronym: "PTDF",
+    name: "Petroleum Technology Development Fund",
+    category: "Scholarships & Oil/Gas Training",
+    portalUrl: "https://scholarship.ptdf.gov.ng",
+    handles: [
+      { label: "𝕏 @ptdf_ng", url: "https://x.com/ptdf_ng" },
+      { label: "🔗 LinkedIn", url: "https://www.linkedin.com/company/ptdf/" }
+    ]
+  },
+  {
+    acronym: "BOI",
+    name: "Bank of Industry Nigeria",
+    category: "SME Loans & Grants",
+    portalUrl: "https://www.boi.ng",
+    handles: [
+      { label: "𝕏 @BOINigeria", url: "https://x.com/BOINigeria" },
+      { label: "📸 @boinigeria", url: "https://www.instagram.com/boinigeria/" },
+      { label: "🔗 LinkedIn", url: "https://www.linkedin.com/company/bank-of-industry-limited/" }
+    ]
+  },
+  {
+    acronym: "SMEDAN",
+    name: "Small & Medium Enterprises Development Agency",
+    category: "Business Registration & Grants",
+    portalUrl: "https://smedan.gov.ng",
+    handles: [
+      { label: "𝕏 @smedangov", url: "https://x.com/smedangov" },
+      { label: "📸 @smedangov", url: "https://www.instagram.com/smedangov/" }
+    ]
+  }
+];
 
 function loadAdminDashboardState() {
   try {
@@ -4556,6 +4801,57 @@ function renderAdminNewsManager() {
   });
 }
 
+function renderVerifiedAgencyDirectory(filterQuery = "") {
+  const grid = document.getElementById("verifiedAgencyDirectoryGrid");
+  if (!grid) return;
+
+  const q = (filterQuery || "").trim().toLowerCase();
+  const list = VERIFIED_AGENCY_SOCIALS.filter((item) => {
+    if (!q) return true;
+    return (
+      item.acronym.toLowerCase().includes(q) ||
+      item.name.toLowerCase().includes(q) ||
+      item.category.toLowerCase().includes(q) ||
+      item.handles.some((h) => h.label.toLowerCase().includes(q))
+    );
+  });
+
+  if (list.length === 0) {
+    grid.innerHTML = `<p style="color:var(--text-muted); padding: 14px 0;">No verified agency handles matched "${escapeHTML(filterQuery)}".</p>`;
+    return;
+  }
+
+  grid.innerHTML = list
+    .map(
+      (ag) => `
+      <div class="agency-handle-card">
+        <div>
+          <div class="agency-handle-head">
+            <span class="agency-badge" style="min-width:44px; height:36px; font-size:0.74rem;">${escapeHTML(ag.acronym)}</span>
+            <span class="category-pill" style="font-size:0.68rem;">${escapeHTML(ag.category)}</span>
+          </div>
+          <h4 style="font-size:0.9rem; margin: 10px 0 4px;">${escapeHTML(ag.name)}</h4>
+          <a href="${escapeHTML(ag.portalUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:0.75rem; color:var(--ng-green-600); text-decoration:none; word-break:break-all;">
+            🔒 ${escapeHTML(ag.portalUrl)} &nearr;
+          </a>
+        </div>
+        <div class="agency-handle-links" style="margin-top:8px;">
+          ${ag.handles
+            .map(
+              (h) => `
+            <a href="${escapeHTML(h.url)}" target="_blank" rel="noopener noreferrer" class="agency-social-chip">
+              ${escapeHTML(h.label)} &nearr;
+            </a>
+          `
+            )
+            .join("")}
+        </div>
+      </div>
+    `
+    )
+    .join("");
+}
+
 function renderAdminFeaturesForm() {
   const setChk = (id, val) => {
     const el = document.getElementById(id);
@@ -4573,6 +4869,14 @@ function renderAdminFeaturesForm() {
 
   const pinInput = document.getElementById("adminNewPinInput");
   if (pinInput) pinInput.value = adminSiteConfig.adminPin || "2026";
+
+  const emailInput = document.getElementById("adminNewEmailInput");
+  if (emailInput) emailInput.value = adminSiteConfig.adminEmail || "naijagateway.ng@gmail.com";
+
+  const emailLabel = document.getElementById("adminSignedInEmailLabel");
+  if (emailLabel) {
+    emailLabel.textContent = `Signed in as ${adminSiteConfig.adminEmail || "naijagateway.ng@gmail.com"}`;
+  }
 }
 
 function renderAdminDashboardContent() {
@@ -4581,6 +4885,12 @@ function renderAdminDashboardContent() {
   renderAdminLivePortalsTable();
   renderAdminNewsManager();
   renderAdminFeaturesForm();
+  renderVerifiedAgencyDirectory(
+    document.getElementById("agencyDirectoryFilterInput")?.value || ""
+  );
+  if (document.body.dataset.page === "admin") {
+    renderSocialCommandCenter();
+  }
 }
 
 function openAdminDashboardModal() {
@@ -4646,13 +4956,197 @@ function initAdminDashboard() {
         .forEach((b) => b.classList.remove("active"));
       tabBtn.classList.add("active");
       const target = tabBtn.getAttribute("data-admin-tab");
-      ["approvals", "portals", "news", "features"].forEach((key) => {
+      ["approvals", "portals", "news", "social", "agencies", "features"].forEach((key) => {
         document
           .getElementById(`adminPanel-${key}`)
           ?.classList.toggle("hidden", key !== target);
       });
+      if (target === "social") {
+        renderSocialCommandCenter();
+      } else if (target === "agencies") {
+        renderVerifiedAgencyDirectory(
+          document.getElementById("agencyDirectoryFilterInput")?.value || ""
+        );
+      }
     });
   });
+
+  // Dedicated /admin Page Authentication Gate
+  if (document.body.dataset.page === "admin") {
+    const loginGate = document.getElementById("adminLoginGate");
+    const authedApp = document.getElementById("adminAuthenticatedApp");
+    const loginError = document.getElementById("adminLoginError");
+
+    const showAdminApp = () => {
+      loginGate?.classList.add("hidden");
+      authedApp?.classList.remove("hidden");
+      renderAdminDashboardContent();
+    };
+
+    const showAdminLogin = () => {
+      authedApp?.classList.add("hidden");
+      loginGate?.classList.remove("hidden");
+    };
+
+    try {
+      if (sessionStorage.getItem("naijagateway_admin_session") === "authenticated") {
+        adminUnlockedThisSession = true;
+        showAdminApp();
+      } else {
+        showAdminLogin();
+      }
+    } catch (e) {
+      showAdminLogin();
+    }
+
+    document.getElementById("toggleAdminPasswordBtn")?.addEventListener("click", () => {
+      const pwInput = document.getElementById("adminLoginPassword");
+      const btn = document.getElementById("toggleAdminPasswordBtn");
+      if (!pwInput || !btn) return;
+      const isHidden = pwInput.type === "password";
+      pwInput.type = isHidden ? "text" : "password";
+      btn.textContent = isHidden ? "Hide" : "Show";
+    });
+
+    document
+      .getElementById("adminDedicatedLoginForm")
+      ?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const enteredEmail = (
+          document.getElementById("adminLoginEmail")?.value || ""
+        )
+          .trim()
+          .toLowerCase();
+        const enteredPass = (
+          document.getElementById("adminLoginPassword")?.value || ""
+        ).trim();
+
+        const validEmail = (
+          adminSiteConfig.adminEmail || "naijagateway.ng@gmail.com"
+        )
+          .trim()
+          .toLowerCase();
+        const validPass = adminSiteConfig.adminPassword || "NaijaAdmin@2026";
+        const validLegacyPin = adminSiteConfig.adminPin || "2026";
+
+        if (
+          enteredEmail === validEmail &&
+          (enteredPass === validPass || enteredPass === validLegacyPin)
+        ) {
+          loginError?.classList.add("hidden");
+          adminUnlockedThisSession = true;
+          try {
+            sessionStorage.setItem("naijagateway_admin_session", "authenticated");
+          } catch (err) {
+            // ignore
+          }
+          showAdminApp();
+          showToast("Welcome back! NaijaGateway Admin Console unlocked.");
+        } else {
+          loginError?.classList.remove("hidden");
+        }
+      });
+
+    document.getElementById("adminSignOutBtn")?.addEventListener("click", () => {
+      adminUnlockedThisSession = false;
+      try {
+        sessionStorage.removeItem("naijagateway_admin_session");
+      } catch (err) {
+        // ignore
+      }
+      const pwInput = document.getElementById("adminLoginPassword");
+      if (pwInput) pwInput.value = "";
+      showAdminLogin();
+      showToast("Signed out of Admin Console.");
+    });
+
+    // Verified Agency Directory Search & Manual Outreach Template Copy
+    document
+      .getElementById("agencyDirectoryFilterInput")
+      ?.addEventListener("input", (e) => {
+        renderVerifiedAgencyDirectory(e.target.value || "");
+      });
+
+    document
+      .getElementById("copyAgencyOutreachBtn")
+      ?.addEventListener("click", () => {
+        const txt = document.getElementById("agencyOutreachTemplate")?.value;
+        if (txt && navigator.clipboard) {
+          navigator.clipboard.writeText(txt).then(() => {
+            showToast("Copied official partnership introduction message!");
+          });
+        }
+      });
+
+    // Copy Cloud Cron Endpoint URLs
+    document.querySelectorAll("[data-copy-text]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.getAttribute("data-copy-text");
+        if (val && navigator.clipboard) {
+          navigator.clipboard.writeText(val).then(() => {
+            showToast("Copied cloud auto-post endpoint URL!");
+          });
+        }
+      });
+    });
+
+    // Live Cloud Serverless Auto-Post Trigger (/api/autopost)
+    document
+      .getElementById("triggerCloudAutopostNowBtn")
+      ?.addEventListener("click", async () => {
+        const btn = document.getElementById("triggerCloudAutopostNowBtn");
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = "⏳ Dispatching Cloud Auto-Post...";
+        }
+        try {
+          let res = await fetch("/api/autopost", { method: "POST" });
+          if (res.status === 401) {
+            const secret = window.prompt(
+              "CRON_SECRET is enabled on Vercel. Enter your CRON_SECRET to trigger a live broadcast:"
+            );
+            if (secret) {
+              res = await fetch("/api/autopost", {
+                method: "POST",
+                headers: { Authorization: `Bearer ${secret.trim()}` }
+              });
+            }
+          }
+          const data = await res.json().catch(() => ({}));
+          if (res.ok) {
+            appendDispatchLog(
+              `☁️ CLOUD AUTOPOST (${data.slot || "auto"}): ${JSON.stringify(
+                data.results || data
+              ).slice(0, 220)}`
+            );
+            showToast(
+              `Cloud Auto-Post executed (${data.slot || "live"})! Check Dispatch Log.`
+            );
+          } else {
+            appendDispatchLog(
+              `⚠️ CLOUD AUTOPOST returned HTTP ${res.status}: ${
+                data.error || "Check Vercel Env Vars or CRON_SECRET."
+              }`
+            );
+            showToast(
+              data.error || "Cloud endpoint responded with an error — see Dispatch Log."
+            );
+          }
+        } catch (err) {
+          appendDispatchLog(
+            "ℹ️ Cloud /api/autopost is active once deployed to Vercel (live on naijagateway.ng/api/autopost)."
+          );
+          showToast(
+            "Cloud endpoint runs live on Vercel (https://www.naijagateway.ng/api/autopost)."
+          );
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = "⚡ Trigger Cloud Auto-Post Now";
+          }
+        }
+      });
+  }
 
   // Approve All Pending Submissions button
   document
@@ -4741,11 +5235,28 @@ function initAdminDashboard() {
         document.getElementById("adminCustomBannerText")?.value.trim() ||
         adminSiteConfig.bannerHtml;
       adminSiteConfig.adminPin =
-        document.getElementById("adminNewPinInput")?.value.trim() || "2026";
+        document.getElementById("adminNewPinInput")?.value.trim() ||
+        adminSiteConfig.adminPin ||
+        "2026";
+      const updatedEmail = document
+        .getElementById("adminNewEmailInput")
+        ?.value.trim();
+      if (updatedEmail) {
+        adminSiteConfig.adminEmail = updatedEmail;
+      }
+      const updatedPass = document
+        .getElementById("adminNewPasswordInput")
+        ?.value.trim();
+      if (updatedPass) {
+        adminSiteConfig.adminPassword = updatedPass;
+        const passField = document.getElementById("adminNewPasswordInput");
+        if (passField) passField.value = "";
+      }
 
       saveAdminDashboardState();
       applySiteFeatureConfigToDOM();
-      showToast("Saved & applied platform feature updates immediately!");
+      renderAdminFeaturesForm();
+      showToast("Saved & applied platform feature and admin credential updates!");
     });
 
   // Export Database JSON
