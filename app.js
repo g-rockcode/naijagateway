@@ -2439,8 +2439,8 @@ const OFFICIAL_SOCIAL_PLATFORMS = [
   {
     id: "facebook",
     name: "Facebook Official Page",
-    handle: "NaijaGateway Official",
-    url: "https://facebook.com/NaijaGateway",
+    handle: "NaijaGateway",
+    url: "https://www.facebook.com/profile.php?id=61597285343633",
     contactEmail: "naijagateway.ng@gmail.com",
     contactPhone: "+2347044956858",
     color: "#1877f2",
@@ -2452,8 +2452,8 @@ const OFFICIAL_SOCIAL_PLATFORMS = [
   {
     id: "instagram",
     name: "Instagram Official",
-    handle: "@NaijaGateway",
-    url: "https://instagram.com/NaijaGateway",
+    handle: "@naijagateway",
+    url: "https://www.instagram.com/naijagateway/",
     contactEmail: "naijagateway.ng@gmail.com",
     contactPhone: "+2347044956858",
     color: "#e1306c",
@@ -2465,8 +2465,8 @@ const OFFICIAL_SOCIAL_PLATFORMS = [
   {
     id: "tiktok",
     name: "TikTok Civic Hub",
-    handle: "@NaijaGateway",
-    url: "https://tiktok.com/@NaijaGateway",
+    handle: "@naijagateway",
+    url: "https://www.tiktok.com/@naijagateway",
     contactEmail: "naijagateway.ng@gmail.com",
     contactPhone: "+2347044956858",
     color: "#111827",
@@ -3049,25 +3049,52 @@ async function executeOmnichannelAutoPost(slot) {
   const canvas = document.getElementById("recruitmentPosterCanvas");
   const posterDataUrl = canvas ? canvas.toDataURL("image/png") : "";
 
-  // 1. If Telegram Bot Token is configured, post directly via Telegram Bot API
+  // 1. If Telegram Bot Token is configured, post actual 1080x1080 Poster + Caption directly via Telegram Bot API
   if (automationConfig.telegramBotToken && automationConfig.telegramChatId) {
+    const cleanToken = automationConfig.telegramBotToken.trim();
+    const cleanChatId = automationConfig.telegramChatId.trim();
     try {
-      const tgEndpoint = `https://api.telegram.org/bot${automationConfig.telegramBotToken.trim()}/sendMessage`;
-      await fetch(tgEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chat_id: automationConfig.telegramChatId.trim(),
-          text: slot.caption,
-          disable_web_page_preview: false
-        })
-      });
-      appendDispatchLog(
-        `✈️ LIVE API: Auto-posted "${slot.portalTitle}" straight to Telegram Channel (${automationConfig.telegramChatId}).`
-      );
+      let tgResp = null;
+      const posterBlob = canvas
+        ? await new Promise((resolve) => canvas.toBlob(resolve, "image/png"))
+        : null;
+
+      if (posterBlob) {
+        const formData = new FormData();
+        formData.append("chat_id", cleanChatId);
+        formData.append("photo", posterBlob, `NaijaGateway-${portal.acronym}.png`);
+        formData.append("caption", slot.caption.slice(0, 1020));
+        tgResp = await fetch(`https://api.telegram.org/bot${cleanToken}/sendPhoto`, {
+          method: "POST",
+          body: formData
+        });
+      } else {
+        tgResp = await fetch(`https://api.telegram.org/bot${cleanToken}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: cleanChatId,
+            text: slot.caption,
+            disable_web_page_preview: false
+          })
+        });
+      }
+
+      const tgData = await tgResp.json().catch(() => ({ ok: false, description: `HTTP ${tgResp.status}` }));
+      if (tgData.ok) {
+        const msgId = tgData.result?.message_id ? ` (Message #${tgData.result.message_id})` : "";
+        appendDispatchLog(
+          `✈️ TELEGRAM LIVE${msgId}: Posted 1080x1080 Poster + Caption for "${slot.portalTitle}" straight to ${cleanChatId}!`
+        );
+      } else {
+        appendDispatchLog(
+          `⚠️ Telegram API Error (${cleanChatId}): ${tgData.description || "Check Bot Token & make sure the bot is an Admin of the channel."}`
+        );
+        showToast(`Telegram notice: ${tgData.description || "Make sure your bot is an Admin of " + cleanChatId}`);
+      }
     } catch (err) {
       appendDispatchLog(
-        `⚠️ Telegram Bot API check: verify bot token & admin rights in ${automationConfig.telegramChatId}.`
+        `⚠️ Telegram Network Error: ${err.message || "Verify bot token & internet connection."}`
       );
     }
   }
@@ -3587,6 +3614,15 @@ document.addEventListener("DOMContentLoaded", () => {
   document
     .getElementById("testWebhookDispatchBtn")
     ?.addEventListener("click", async () => {
+      // Auto-save current form values before firing the live test broadcast
+      automationConfig.webhookUrl =
+        document.getElementById("webhookEndpointInput")?.value.trim() || "";
+      automationConfig.telegramBotToken =
+        document.getElementById("telegramBotTokenInput")?.value.trim() || "";
+      automationConfig.telegramChatId =
+        document.getElementById("telegramChatIdInput")?.value.trim() ||
+        "@NaijaGatewayAlerts";
+      saveSocialAutomationState();
       if (dailyAutoPostQueue.length === 0) buildDailyAutoPostQueue();
       await executeOmnichannelAutoPost(dailyAutoPostQueue[0]);
     });
