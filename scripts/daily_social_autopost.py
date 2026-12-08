@@ -19,8 +19,6 @@ import urllib.request
 import urllib.error
 from datetime import datetime, timezone
 
-import utils.transport
-import utils.session
 OFFICIAL_LAUNCH_OVERVIEW_POST = {
     "slot": "PINNED OFFICIAL OVERVIEW — What NaijaGateway Is All About",
     "acronym": "NAIJAGATEWAY",
@@ -83,6 +81,25 @@ DAILY_PAYLOADS = [
             "📩 Contact: naijagateway.ng@gmail.com | 📞 +2347044956858\n"
             "⚡ Powered by G.Rock\n"
             "#NaijaGateway #NigeriansInDiaspora #NELFUND #FMBN #NISPassport"
+        ),
+    },
+    {
+        "slot": "18:00 WAT — Evening Recruitment & Opportunity Spotlight",
+        "acronym": "NA / NSCDC / FMBN",
+        "title": "Nigerian Army, Customs & Civil Defence Jobs (100% Free) + FMBN 6% Mortgages",
+        "url": "https://naijagateway.ng",
+        "posterUrl": "https://naijagateway.ng/evening-spotlight-poster.jpg",
+        "caption": (
+            "🌙 6:00 PM EVENING RECRUITMENT & OPPORTUNITY SPOTLIGHT — NaijaGateway 🇳🇬\n\n"
+            "Stop searching endlessly or paying touts for free Nigerian portals! Verify and apply directly via official statutory domains:\n\n"
+            "🛡️ Nigerian Army Recruitment (RRI & DSSC) — 100% FREE: https://recruitment.army.mil.ng\n"
+            "🛡️ Civil Defence (NSCDC) & Nigeria Customs — 100% FREE: https://cdcfib.career | https://customs.gov.ng\n"
+            "🏠 FMBN 6% Home & Diaspora Mortgages (Up to ₦50M): https://www.fmbn.gov.ng\n"
+            "🛂 NIS Contactless Passports & FRSC Driver's License: https://passport.immigration.gov.ng\n\n"
+            "✅ Check step-by-step requirements, red 5-day closing deadline alerts & daily verified news on NaijaGateway: https://naijagateway.ng\n"
+            "📩 naijagateway.ng@gmail.com | 📞 +2347044956858\n"
+            "⚡ Powered by G.Rock\n"
+            "#NaijaGateway #NigeriaJobs #NigerianArmy #FMBN #NigeriansInDiaspora #Nigeria"
         ),
     },
 ]
