@@ -3614,3 +3614,660 @@ body {
   }
 }
 
+
+/* ==========================================================================
+   Citizen Account, Role-Tailored CV & Cover Page Studio + ₦1,000 Checkout
+   ========================================================================== */
+.btn-cv-builder {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: inherit;
+  font-size: 0.81rem;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 9px;
+  border: 1.5px solid #d97706;
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  color: #92400e;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+[data-theme="dark"] .btn-cv-builder {
+  background: rgba(217, 119, 6, 0.18);
+  color: #fde68a;
+  border-color: #f59e0b;
+}
+
+.btn-cv-builder:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.24);
+}
+
+.cv-price-pill {
+  background: #d97706;
+  color: #ffffff;
+  font-size: 0.69rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 99px;
+}
+
+.btn-account-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: 0.81rem;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 9px;
+  border: 1.5px solid var(--ng-green-600);
+  background: var(--ng-green-50);
+  color: var(--ng-green-700);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-account-pill:hover {
+  background: var(--ng-green-600);
+  color: #ffffff;
+}
+
+/* Step-by-Step Modal Paid CV & Cover Letter Upsell Banner */
+.cv-upsell-banner {
+  margin-top: 16px;
+  background: linear-gradient(135deg, rgba(0, 135, 81, 0.08) 0%, rgba(217, 119, 6, 0.1) 100%);
+  border: 1.5px solid var(--ng-green-600);
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cv-upsell-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: #d97706;
+  color: #ffffff;
+  padding: 3px 9px;
+  border-radius: 99px;
+}
+
+.cv-upsell-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.02rem;
+  font-weight: 800;
+  margin: 6px 0 4px;
+  color: var(--text-primary);
+}
+
+.cv-upsell-desc {
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.cv-upsell-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.btn-cv-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  padding: 11px 16px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #008751 0%, #047857 60%, #d97706 100%);
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0, 135, 81, 0.25);
+  transition: var(--transition);
+}
+
+.btn-cv-cta:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+.cv-upsell-note {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Auth Modal & Member Dashboard */
+.modal-auth-card {
+  max-width: 600px;
+}
+
+.auth-role-notice {
+  background: var(--ng-green-50);
+  border: 1px solid var(--ng-green-200);
+  color: var(--ng-green-800);
+  border-radius: 10px;
+  padding: 10px 13px;
+  font-size: 0.82rem;
+  margin-bottom: 14px;
+}
+
+[data-theme="dark"] .auth-role-notice {
+  color: #a7f3d0;
+}
+
+.auth-tabs-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 16px;
+  background: var(--bg-surface-subtle);
+  padding: 4px;
+  border-radius: 10px;
+}
+
+.auth-tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 9px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.auth-tab-btn.active {
+  background: var(--bg-surface);
+  color: var(--ng-green-600);
+  box-shadow: var(--shadow-xs);
+}
+
+.member-profile-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: var(--bg-page);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.member-avatar-circle {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--ng-green-600), var(--ng-green-800));
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.member-cv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.member-cv-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* CV & Cover Letter Studio Modal */
+.modal-cv-studio {
+  max-width: 1180px;
+}
+
+.cv-studio-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.cv-step-banner {
+  background: var(--bg-page);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--ng-green-600);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+
+.cv-step-banner strong {
+  display: block;
+  font-size: 0.94rem;
+  margin-bottom: 3px;
+}
+
+.cv-step-banner p {
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+}
+
+.cv-preview-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cv-preview-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cv-doc-tabs {
+  display: inline-flex;
+  background: var(--bg-surface-subtle);
+  padding: 3px;
+  border-radius: 9px;
+  border: 1px solid var(--border-color);
+}
+
+.cv-doc-tab {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 7px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.cv-doc-tab.active {
+  background: var(--bg-surface);
+  color: var(--ng-green-600);
+  box-shadow: var(--shadow-xs);
+}
+
+.cv-lock-tag {
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: var(--accent-gold-bg);
+  color: var(--accent-gold);
+  border: 1px solid rgba(217, 119, 6, 0.35);
+}
+
+.cv-lock-tag.unlocked {
+  background: var(--ng-green-50);
+  color: var(--ng-green-700);
+  border-color: var(--ng-green-200);
+}
+
+/* Live A4 Preview Frame */
+.cv-preview-stage {
+  position: relative;
+  background: #e2e8f0;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 14px;
+  max-height: 490px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+[data-theme="dark"] .cv-preview-stage {
+  background: #0f172a;
+}
+
+.cv-preview-stage.is-locked .cv-a4-sheet {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cv-watermark-overlay {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0;
+  z-index: 5;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 115px;
+  padding-top: 75px;
+}
+
+.cv-watermark-overlay span {
+  display: inline-block;
+  transform: rotate(-24deg);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: rgba(220, 38, 38, 0.24);
+  border: 2px dashed rgba(220, 38, 38, 0.24);
+  padding: 6px 14px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+/* Publication-Grade A4 Document Sheet */
+.cv-a4-sheet {
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 6px;
+  padding: 26px 28px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.78rem;
+  line-height: 1.52;
+  min-height: 440px;
+}
+
+.cv-sheet-header {
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 3px solid #008751;
+}
+
+.cv-a4-sheet.tpl-navy .cv-sheet-header {
+  background: #0f172a;
+  color: #ffffff;
+  margin: -26px -28px 16px;
+  padding: 22px 28px;
+  border-bottom: 4px solid #d97706;
+  border-radius: 6px 6px 0 0;
+}
+
+.cv-a4-sheet.tpl-ats .cv-sheet-header {
+  border-bottom: 2px solid #0f172a;
+  text-align: center;
+}
+
+.cv-sheet-name {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.38rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 2px;
+}
+
+.cv-sheet-role {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #008751;
+  margin-bottom: 6px;
+}
+
+.cv-a4-sheet.tpl-navy .cv-sheet-role {
+  color: #fbbf24;
+}
+
+.cv-a4-sheet.tpl-ats .cv-sheet-role {
+  color: #334155;
+}
+
+.cv-sheet-contact {
+  font-size: 0.72rem;
+  color: #475569;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.cv-a4-sheet.tpl-navy .cv-sheet-contact {
+  color: #cbd5e1;
+}
+
+.cv-a4-sheet.tpl-ats .cv-sheet-contact {
+  justify-content: center;
+}
+
+.cv-section {
+  margin-bottom: 13px;
+}
+
+.cv-section-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #008751;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 3px;
+  margin-bottom: 7px;
+}
+
+.cv-a4-sheet.tpl-navy .cv-section-title {
+  color: #0f172a;
+  border-bottom-color: #cbd5e1;
+}
+
+.cv-a4-sheet.tpl-ats .cv-section-title {
+  color: #0f172a;
+  border-bottom: 1.5px solid #0f172a;
+}
+
+.cv-bullets {
+  padding-left: 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cv-skills-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.cv-skill-chip {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.cv-a4-sheet.tpl-navy .cv-skill-chip {
+  background: #f1f5f9;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.cv-a4-sheet.tpl-ats .cv-skill-chip {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+
+/* ₦1,000 Payment Checkout Box & Unlocked Downloads */
+.cv-checkout-card {
+  background: var(--bg-page);
+  border: 2px solid #d97706;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.cv-checkout-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.cv-price-big {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #008751;
+  background: var(--ng-green-50);
+  border: 1px solid var(--ng-green-200);
+  padding: 6px 14px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+.cv-checkout-perks {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.cv-pay-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn-pay-naira {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 800;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #008751 0%, #059669 100%);
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 135, 81, 0.28);
+  transition: var(--transition);
+}
+
+.btn-pay-naira:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.cv-bank-drawer {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-color);
+}
+
+.cv-bank-details {
+  font-size: 0.79rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.cv-voucher-row {
+  display: flex;
+  gap: 8px;
+}
+
+.cv-voucher-row input {
+  flex: 1;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+}
+
+.cv-demo-notice {
+  margin-top: 10px;
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  background: var(--accent-blue-bg);
+  border: 1px solid rgba(2, 132, 199, 0.28);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.cv-unlocked-card {
+  background: var(--ng-green-50);
+  border: 2px solid var(--ng-green-600);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.cv-download-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+@media (max-width: 960px) {
+  .cv-studio-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .cv-download-grid,
+  .auth-tabs-row {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-voucher-row {
+    flex-direction: column;
+  }
+
+  .cv-a4-sheet {
+    padding: 18px 16px;
+  }
+
+  .cv-a4-sheet.tpl-navy .cv-sheet-header {
+    margin: -18px -16px 14px;
+    padding: 16px;
+  }
+
+  .cv-watermark-overlay span {
+    font-size: 0.72rem;
+  }
+
+  .btn-cv-builder,
+  .btn-account-pill {
+    flex: 1 1 calc(50% - 12px);
+    justify-content: center;
+    font-size: 0.76rem;
+    padding: 8px 9px;
+  }
+}

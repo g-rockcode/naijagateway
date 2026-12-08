@@ -167,6 +167,9 @@
           <button type="button" class="admin-tab" data-admin-tab="features">
             🎛️ 6. Site Features &amp; Security
           </button>
+          <button type="button" class="admin-tab" data-admin-tab="billing">
+            💳 7. Users &amp; ₦1,000 CV Orders
+          </button>
         </div>
 
         <div class="admin-shell-body">
@@ -614,6 +617,95 @@
               </div>
             </form>
           </section>
+
+          <!-- TAB 7: Registered Users, ₦1,000 CV Orders & Payment Gateway Configuration -->
+          <section class="admin-tab-panel hidden" id="adminPanel-billing">
+            <div class="cmd-panel-intro">
+              <div>
+                <h2 class="poster-studio-heading">Registered Citizens, ₦1,000 CV Builder Orders &amp; Payment Setup</h2>
+                <p class="poster-studio-sub">
+                  Configure your live <strong>Paystack Public Key</strong> (add <code>PAYSTACK_SECRET_KEY</code> in Vercel Environment Variables for server-side verification via <code>/api/verify-payment</code>), Direct Bank Transfer details, and view all registered users &amp; CV receipts.
+                </p>
+              </div>
+            </div>
+
+            <div class="admin-kpi-bar" style="margin: 0 0 18px; border: 1px solid var(--border-color); border-radius: 12px;">
+              <div class="admin-kpi-item">
+                <span class="admin-kpi-num" id="adminBillingUsersCount">0</span>
+                <span class="admin-kpi-label">👤 Registered Citizens</span>
+              </div>
+              <div class="admin-kpi-item">
+                <span class="admin-kpi-num" id="adminBillingOrdersCount">0</span>
+                <span class="admin-kpi-label">📄 Paid CV &amp; Cover Packs</span>
+              </div>
+              <div class="admin-kpi-item">
+                <span class="admin-kpi-num" id="adminBillingRevenueNgn">₦0</span>
+                <span class="admin-kpi-label">💰 Total Revenue (NGN)</span>
+              </div>
+              <div class="admin-kpi-item">
+                <span class="admin-kpi-num" id="adminBillingModeLabel">Sandbox</span>
+                <span class="admin-kpi-label">💳 Checkout Mode</span>
+              </div>
+            </div>
+
+            <form id="adminBillingConfigForm" class="suggest-form" style="margin-bottom: 20px;">
+              <div class="automation-settings-grid">
+                <div class="guide-panel">
+                  <h3 class="guide-heading">💳 Paystack Live Gateway (Instant ₦1,000 Checkout)</h3>
+                  <div class="form-group">
+                    <label for="billingPaystackPublicKey">Paystack Public Key (<code>pk_live_...</code> or <code>pk_test_...</code>)</label>
+                    <input type="text" id="billingPaystackPublicKey" placeholder="pk_live_xxxxxxxxxxxxxxxxxxxxxxxx" />
+                  </div>
+                  <div class="form-row" style="margin-top: 8px;">
+                    <div class="form-group">
+                      <label for="billingCvPriceNgn">CV &amp; Cover Page Fee (₦ Naira)</label>
+                      <input type="number" id="billingCvPriceNgn" min="100" step="100" value="1000" required />
+                    </div>
+                    <div class="form-group">
+                      <label for="billingManualUnlockCode">Admin Manual Unlock Code</label>
+                      <input type="text" id="billingManualUnlockCode" value="NGW-PAID-1000" placeholder="e.g., NGW-PAID-1000" />
+                    </div>
+                  </div>
+                  <label class="checkbox-label" style="margin-top: 10px;">
+                    <input type="checkbox" id="billingAllowDemoCheckout" checked />
+                    <span>Allow Sandbox Test Checkout when Paystack Public Key is blank (disable once Paystack is live)</span>
+                  </label>
+                </div>
+
+                <div class="guide-panel">
+                  <h3 class="guide-heading">🏦 Direct Bank Transfer Fallback Details</h3>
+                  <div class="form-group">
+                    <label for="billingBankName">Bank Name</label>
+                    <input type="text" id="billingBankName" placeholder="e.g., GTBank / Zenith Bank / OPay" />
+                  </div>
+                  <div class="form-row" style="margin-top: 8px;">
+                    <div class="form-group">
+                      <label for="billingAccountName">Account Name</label>
+                      <input type="text" id="billingAccountName" placeholder="e.g., NaijaGateway / G.Rock" />
+                    </div>
+                    <div class="form-group">
+                      <label for="billingAccountNumber">Account Number</label>
+                      <input type="text" id="billingAccountNumber" placeholder="e.g., 0123456789" />
+                    </div>
+                  </div>
+                  <button type="submit" class="btn-primary" style="width: 100%; margin-top: 12px;">
+                    💾 Save Payment &amp; Pricing Settings
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <div class="automation-settings-grid">
+              <div class="guide-panel">
+                <h3 class="guide-heading">👤 Registered Users</h3>
+                <div id="adminRegisteredUsersList" class="admin-news-manage-list"></div>
+              </div>
+              <div class="guide-panel">
+                <h3 class="guide-heading">🧾 Unlocked CV &amp; Cover Page Orders</h3>
+                <div id="adminCvOrdersList" class="admin-news-manage-list"></div>
+              </div>
+            </div>
+          </section>
         </div>
       </div>
     </main>
@@ -700,5 +792,6 @@
   </div>
 
   <script src="app.js"></script>
+  <script src="cv-builder.js"></script>
 </body>
 </html>

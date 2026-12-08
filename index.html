@@ -64,6 +64,11 @@
           </button>
         </div>
 
+        <button type="button" class="btn-cv-builder" id="openCvBuilderHeaderBtn" title="Auto-build a Role-Tailored CV &amp; Cover Letter for ₦1,000">
+          <span>📄 CV &amp; Cover Letter</span>
+          <span class="cv-price-pill">₦1,000</span>
+        </button>
+
         <button type="button" class="btn-poster-hub" id="openPosterStudioHeaderBtn" title="Design & Share Social Media Recruitment Posters">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
@@ -79,6 +84,11 @@
             <line x1="5" y1="12" x2="19" y2="12"></line>
           </svg>
           <span>Submit Portal</span>
+        </button>
+
+        <button type="button" class="btn-account-pill" id="openUserAuthHeaderBtn" title="Register or Sign In to Save Profiles &amp; Build Role-Tailored CVs">
+          <span id="headerAccountIcon">👤</span>
+          <span id="headerAccountLabel">Register / Sign In</span>
         </button>
 
         <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="Toggle dark mode" title="Toggle Light/Dark Mode">
@@ -461,6 +471,23 @@
             <p id="modalProTip">Always ensure your NIN details match your bank and birth records before submitting.</p>
           </div>
         </div>
+
+        <!-- Paid Feature Upsell: Role-Tailored CV & Cover Letter Builder (₦1,000) -->
+        <div id="portalCvUpsellBox" class="cv-upsell-banner">
+          <div class="cv-upsell-content">
+            <span class="cv-upsell-tag">✨ PAID CAREER TOOL &bull; ONLY ₦1,000</span>
+            <h3 class="cv-upsell-title">Need a Winning CV &amp; Cover Page for <span id="upsellPortalRoleName">This Application</span>?</h3>
+            <p class="cv-upsell-desc">
+              Now that you know the exact steps, let <strong>NaijaGateway</strong> automatically build a professionally designed, ATS-ready <strong>CV + Formal Cover Letter</strong> tailored specifically to this role &amp; agency — ready to download in clean PDF &amp; Word format for a token of <strong>₦1,000</strong>.
+            </p>
+          </div>
+          <div class="cv-upsell-actions">
+            <button type="button" class="btn-cv-cta" id="modalAutoBuildCvBtn">
+              📄 Auto-Build My CV &amp; Cover Page (₦1,000) &rarr;
+            </button>
+            <span class="cv-upsell-note" id="upsellAccountHint">Free registration required &bull; Instant download after ₦1,000 payment</span>
+          </div>
+        </div>
       </div>
 
       <div class="modal-footer">
@@ -692,11 +719,369 @@
     </div>
   </div>
 
+  <!-- ========================================================================
+       MODAL 5: Citizen Registration, Sign In & My Career Hub
+       ======================================================================== -->
+  <div id="userAuthModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="userAuthModalTitle">
+    <div class="modal-card modal-auth-card">
+      <div class="modal-header">
+        <div class="modal-header-meta">
+          <span class="category-pill">🇳🇬 NaijaGateway Citizen Account</span>
+          <span class="status-pill status-online" id="authModalStatusBadge">
+            <span class="status-dot"></span> Free Registration
+          </span>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeUserAuthModalBtn" aria-label="Close account modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Context Banner when redirected from "Auto-Build CV" -->
+        <div id="authPendingRoleNotice" class="auth-role-notice hidden">
+          ✨ Register or sign in in 15 seconds to automatically build your tailored CV &amp; Cover Page for <strong id="authPendingRoleText">your target application</strong>.
+        </div>
+
+        <!-- GUEST VIEW: Register & Sign In Tabs -->
+        <div id="authGuestContainer">
+          <div class="auth-tabs-row">
+            <button type="button" class="auth-tab-btn active" data-auth-tab="register">
+              📝 Create Free Account
+            </button>
+            <button type="button" class="auth-tab-btn" data-auth-tab="login">
+              🔐 Sign In
+            </button>
+          </div>
+
+          <div id="userAuthErrorBox" class="admin-login-error hidden" style="margin-bottom: 12px;"></div>
+
+          <!-- Register Form -->
+          <form id="citizenRegisterForm" class="suggest-form">
+            <h2 id="userAuthModalTitle" class="modal-title" style="font-size: 1.2rem; margin-bottom: 4px;">Create Your NaijaGateway Account</h2>
+            <p class="modal-description" style="margin-bottom: 12px;">
+              Register once so your details automatically pre-fill role-tailored CVs, Cover Letters, and saved applications across all Nigerian portals.
+            </p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="regFullName">Full Name *</label>
+                <input type="text" id="regFullName" required placeholder="e.g., Adebayo Chukwuemeka Musa" />
+              </div>
+              <div class="form-group">
+                <label for="regEmail">Email Address *</label>
+                <input type="email" id="regEmail" required placeholder="you@example.com" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="regPhone">Phone Number (WhatsApp / Mobile) *</label>
+                <input type="tel" id="regPhone" required placeholder="e.g., +234 803 000 0000" />
+              </div>
+              <div class="form-group">
+                <label for="regState">State / Location *</label>
+                <input type="text" id="regState" required placeholder="e.g., Lagos, Abuja (FCT), London UK" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="regQualification">Highest Qualification</label>
+                <input type="text" id="regQualification" placeholder="e.g., B.Sc. Computer Science / HND Accounting" />
+              </div>
+              <div class="form-group">
+                <label for="regNyscStatus">NYSC Status</label>
+                <select id="regNyscStatus">
+                  <option value="Completed">Completed (Discharge Certificate)</option>
+                  <option value="Currently Serving">Currently Serving</option>
+                  <option value="Exempted">Exempted (Certificate of Exemption)</option>
+                  <option value="Awaiting Mobilization">Awaiting Mobilization / Student</option>
+                  <option value="Not Applicable">Not Applicable</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="regPassword">Create Password * (min. 6 characters)</label>
+              <input type="password" id="regPassword" minlength="6" required placeholder="Create a secure password" />
+            </div>
+
+            <button type="submit" class="btn-primary" style="width: 100%; padding: 11px;">
+              ✅ Create Account &amp; Continue &rarr;
+            </button>
+          </form>
+
+          <!-- Login Form -->
+          <form id="citizenLoginForm" class="suggest-form hidden">
+            <h2 class="modal-title" style="font-size: 1.2rem; margin-bottom: 4px;">Welcome Back</h2>
+            <p class="modal-description" style="margin-bottom: 12px;">
+              Sign in to access your Career Profile, unlocked ₦1,000 CV &amp; Cover Letter packs, and receipts.
+            </p>
+            <div class="form-group">
+              <label for="loginEmail">Email Address *</label>
+              <input type="email" id="loginEmail" required placeholder="you@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="loginPassword">Password *</label>
+              <input type="password" id="loginPassword" required placeholder="Enter your password" />
+            </div>
+            <button type="submit" class="btn-primary" style="width: 100%; padding: 11px;">
+              🔐 Sign In to My Account &rarr;
+            </button>
+          </form>
+        </div>
+
+        <!-- SIGNED-IN VIEW: My Profile & Unlocked CV Library -->
+        <div id="authMemberDashboard" class="hidden">
+          <div class="member-profile-banner">
+            <div class="member-avatar-circle" id="memberAvatarInitials">NG</div>
+            <div style="flex: 1;">
+              <h3 id="memberNameHeading" style="font-size: 1.1rem; margin-bottom: 2px;">Citizen Name</h3>
+              <p id="memberEmailSub" style="font-size: 0.82rem; color: var(--text-secondary);">email@example.com</p>
+            </div>
+            <button type="button" id="memberSignOutBtn" class="btn-reject">Sign Out</button>
+          </div>
+
+          <div class="member-quick-actions">
+            <button type="button" id="memberBuildNewCvBtn" class="btn-cv-cta" style="width: 100%;">
+              ✨ Build a New Role-Tailored CV &amp; Cover Page (₦1,000)
+            </button>
+          </div>
+
+          <div class="guide-panel" style="margin-top: 14px;">
+            <h3 class="guide-heading">📂 My Unlocked CV &amp; Cover Letter Packs (<span id="memberUnlockedCount">0</span>)</h3>
+            <div id="memberUnlockedCvsList" class="member-cv-list">
+              <!-- Populated by cv-builder.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 6: Role-Tailored CV & Cover Page Builder + ₦1,000 Payment Checkout
+       ======================================================================== -->
+  <div id="cvBuilderModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="cvBuilderTitle">
+    <div class="modal-card modal-cv-studio">
+      <div class="modal-header">
+        <div class="modal-header-meta">
+          <span class="category-pill">📄 NaijaGateway AI CV &amp; Cover Page Studio</span>
+          <span class="status-pill status-online" id="cvBuilderUnlockBadge">
+            <span class="status-dot"></span> Token Fee: ₦1,000 (Instant PDF + Word)
+          </span>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeCvBuilderModalBtn" aria-label="Close CV builder">&times;</button>
+      </div>
+
+      <div class="modal-body cv-studio-body">
+        <!-- LEFT COLUMN: Tailoring Inputs -->
+        <div class="cv-form-column">
+          <div class="cv-step-banner">
+            <strong id="cvBuilderTitle">Role-Tailored CV &amp; Cover Letter Generator</strong>
+            <p>Tailors your career objective, achievements, skills, and formal Nigerian Cover Letter directly to the job or portal you are applying for.</p>
+          </div>
+
+          <form id="cvBuilderForm" class="suggest-form">
+            <div class="form-group">
+              <label for="cvPortalSelect">1. Select Target Portal / Opportunity:</label>
+              <select id="cvPortalSelect" class="toolbar-select full-width-select"></select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cvTargetRole">Target Job Role / Position *</label>
+                <input type="text" id="cvTargetRole" required placeholder="e.g., Graduate Officer / Customs Inspector / Scholarship Applicant" />
+              </div>
+              <div class="form-group">
+                <label for="cvTargetOrg">Organization / Agency *</label>
+                <input type="text" id="cvTargetOrg" required placeholder="e.g., Nigeria Customs Service / NNPC Limited" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cvFullName">Full Name *</label>
+                <input type="text" id="cvFullName" required placeholder="Your full legal name" />
+              </div>
+              <div class="form-group">
+                <label for="cvEmail">Email Address *</label>
+                <input type="email" id="cvEmail" required placeholder="you@example.com" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cvPhone">Phone Number *</label>
+                <input type="tel" id="cvPhone" required placeholder="+234 803 000 0000" />
+              </div>
+              <div class="form-group">
+                <label for="cvLocation">City &amp; State of Origin *</label>
+                <input type="text" id="cvLocation" required placeholder="e.g., Ikeja, Lagos State" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cvEducation">Highest Degree &amp; Institution *</label>
+                <input type="text" id="cvEducation" required placeholder="e.g., B.Sc. Economics, University of Lagos (2023)" />
+              </div>
+              <div class="form-group">
+                <label for="cvNysc">NYSC / Civic Status</label>
+                <select id="cvNysc">
+                  <option value="Completed">NYSC Completed</option>
+                  <option value="Currently Serving">Currently Serving (NYSC)</option>
+                  <option value="Exempted">NYSC Exempted</option>
+                  <option value="Awaiting Mobilization">Awaiting Mobilization / Undergraduate</option>
+                  <option value="Not Applicable">Not Applicable</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cvExperienceYears">Experience Level</label>
+                <select id="cvExperienceYears">
+                  <option value="Entry-Level / Fresh Graduate (0–2 Years)">Entry-Level / Graduate (0–2 Years)</option>
+                  <option value="Mid-Level Professional (2–5 Years)">Mid-Level (2–5 Years)</option>
+                  <option value="Senior Specialist (5–10 Years)">Senior (5–10 Years)</option>
+                  <option value="Executive / Management (10+ Years)">Executive (10+ Years)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="cvTemplateSelect">Visual CV Template</label>
+                <select id="cvTemplateSelect">
+                  <option value="emerald">🇳🇬 Executive Emerald (Civic Classic)</option>
+                  <option value="navy">💼 Modern Navy Corporate</option>
+                  <option value="ats">📄 Clean ATS Minimalist</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="caption-label-row">
+                <label for="cvWorkHistory">Work Experience / Key Achievements (1 per line)</label>
+                <button type="button" id="cvAutoSuggestRoleBtn" class="btn-copy-url">✨ Auto-Fill for This Role</button>
+              </div>
+              <textarea id="cvWorkHistory" rows="4" placeholder="e.g., Operations Intern, Access Bank PLC (2023–2024) — Reconciled daily customer records with 99.8% accuracy."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="cvSkills">Core Skills &amp; Certifications (comma-separated)</label>
+              <input type="text" id="cvSkills" placeholder="e.g., Data Analysis, Microsoft Office Suite, Report Writing, Project Management, NIM Certification" />
+            </div>
+
+            <div class="form-group">
+              <label for="cvReferees">Referees (optional)</label>
+              <input type="text" id="cvReferees" value="Available on request" />
+            </div>
+
+            <button type="button" id="cvRegeneratePreviewBtn" class="btn-secondary" style="width: 100%;">
+              🔄 Refresh Tailored CV &amp; Cover Page Preview
+            </button>
+          </form>
+        </div>
+
+        <!-- RIGHT COLUMN: Live Preview + ₦1,000 Payment Unlock + Downloads -->
+        <div class="cv-preview-column">
+          <!-- Switch between CV and Cover Page Preview -->
+          <div class="cv-preview-toolbar">
+            <div class="cv-doc-tabs">
+              <button type="button" class="cv-doc-tab active" data-cv-doc="cv">📄 Tailored CV Preview</button>
+              <button type="button" class="cv-doc-tab" data-cv-doc="cover">✉️ Cover Page / Letter</button>
+            </div>
+            <span id="cvPreviewLockTag" class="cv-lock-tag">🔒 Preview Mode (₦1,000 to Unlock)</span>
+          </div>
+
+          <!-- A4 Live Document Preview Frame -->
+          <div id="cvPreviewStage" class="cv-preview-stage is-locked">
+            <div class="cv-watermark-overlay" id="cvWatermarkOverlay" aria-hidden="true">
+              <span>NAIJAGATEWAY PREVIEW &bull; PAY ₦1,000 TO UNLOCK HD PDF</span>
+              <span>NAIJAGATEWAY PREVIEW &bull; PAY ₦1,000 TO UNLOCK HD PDF</span>
+              <span>NAIJAGATEWAY PREVIEW &bull; PAY ₦1,000 TO UNLOCK HD PDF</span>
+            </div>
+            <div id="cvDocumentPreviewHtml" class="cv-a4-sheet tpl-emerald"></div>
+            <div id="coverLetterPreviewHtml" class="cv-a4-sheet tpl-emerald hidden"></div>
+          </div>
+
+          <!-- LOCKED STATE: ₦1,000 Payment Checkout Card -->
+          <div id="cvPaymentCheckoutBox" class="cv-checkout-card">
+            <div class="cv-checkout-header">
+              <div>
+                <span class="cv-upsell-tag">⚡ ONE-TIME TOKEN PAYMENT</span>
+                <h3 style="font-size: 1.05rem; margin-top: 4px;">Unlock Your Clean HD CV + Formal Cover Page</h3>
+              </div>
+              <div class="cv-price-big" id="cvCheckoutPriceDisplay">₦1,000</div>
+            </div>
+            <ul class="cv-checkout-perks">
+              <li>✅ Watermark-free A4 Print-Ready PDF (Tailored CV + Cover Page)</li>
+              <li>✅ Editable Microsoft Word (<code>.doc</code>) download included</li>
+              <li>✅ Saved permanently to your NaijaGateway Citizen Account</li>
+            </ul>
+
+            <div class="cv-pay-buttons">
+              <button type="button" id="payWithPaystackBtn" class="btn-pay-naira">
+                💳 Pay ₦1,000 Now (Card / Bank Transfer / USSD)
+              </button>
+              <button type="button" id="toggleBankTransferOptionBtn" class="btn-secondary" style="width: 100%;">
+                🏦 Pay via Direct Bank Transfer / Enter Unlock Code
+              </button>
+            </div>
+
+            <!-- Direct Bank Transfer + Admin Unlock Code Drawer -->
+            <div id="cvBankTransferDrawer" class="cv-bank-drawer hidden">
+              <div class="cv-bank-details" id="cvBankDetailsDisplay">
+                <strong>Direct Bank Transfer (₦1,000):</strong><br />
+                Send proof of payment on WhatsApp to <a href="https://wa.me/2347044956858" target="_blank" rel="noopener noreferrer">+234 704 495 6858</a> to receive your instant Unlock Code.
+              </div>
+              <div class="cv-voucher-row">
+                <input type="text" id="cvUnlockCodeInput" placeholder="Enter Unlock / Receipt Code" />
+                <button type="button" id="verifyCvUnlockCodeBtn" class="btn-primary">Unlock Pack</button>
+              </div>
+              <a href="https://wa.me/2347044956858?text=Hello%20NaijaGateway%2C%20I%20want%20to%20pay%201000%20Naira%20to%20unlock%20my%20Role-Tailored%20CV%20and%20Cover%20Letter." target="_blank" rel="noopener noreferrer" class="social-btn social-whatsapp" style="width: 100%; justify-content: center; margin-top: 8px;">
+                🟢 Send ₦1,000 Payment Proof on WhatsApp
+              </a>
+            </div>
+
+            <div id="cvDemoModeNotice" class="cv-demo-notice hidden">
+              <span>🧪 <strong>Sandbox Preview Mode Active:</strong> Paystack live key has not been added in <code>/admin</code> yet. You can test the complete ₦1,000 checkout &amp; download flow right now.</span>
+            </div>
+          </div>
+
+          <!-- UNLOCKED STATE: Instant HD Downloads -->
+          <div id="cvUnlockedDownloadBox" class="cv-unlocked-card hidden">
+            <div class="cv-unlocked-head">
+              <div>
+                <span class="status-pill status-online"><span class="status-dot"></span> PAID &amp; UNLOCKED</span>
+                <h3 style="font-size: 1.02rem; margin-top: 6px;">Your Role-Tailored CV &amp; Cover Page Are Ready!</h3>
+                <small id="cvReceiptMetaText" style="color: var(--text-muted);">Receipt: NGW-CV-...</small>
+              </div>
+            </div>
+            <div class="cv-download-grid">
+              <button type="button" id="downloadFullPackPdfBtn" class="btn-primary">
+                📦 Save Full Pack PDF (CV + Cover Page)
+              </button>
+              <button type="button" id="downloadCvOnlyPdfBtn" class="btn-secondary">
+                📄 Save CV Only (PDF)
+              </button>
+              <button type="button" id="downloadCoverOnlyPdfBtn" class="btn-secondary">
+                ✉️ Save Cover Page (PDF)
+              </button>
+              <button type="button" id="downloadEditableWordBtn" class="btn-secondary">
+                📝 Download Editable Word (.doc)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toastNotification" class="toast hidden" role="status" aria-live="polite">
     <span id="toastMessage">Link copied!</span>
   </div>
 
+  <script src="https://js.paystack.co/v1/inline.js" async></script>
   <script src="app.js"></script>
+  <script src="cv-builder.js"></script>
 </body>
 </html>

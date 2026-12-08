@@ -1990,6 +1990,10 @@ function openPortalDetailModal(portalId) {
 
   updateModalBookmarkButton();
 
+  window.activeDetailPortalId = portal.id;
+  const upsellRoleEl = document.getElementById("upsellPortalRoleName");
+  if (upsellRoleEl) upsellRoleEl.textContent = portal.title;
+
   const modal = document.getElementById("portalDetailModal");
   modal.classList.remove("hidden");
   document.body.style.overflow = "hidden";
@@ -2391,6 +2395,8 @@ function closeAllModals() {
   document.getElementById("safetyModal")?.classList.add("hidden");
   document.getElementById("suggestModal")?.classList.add("hidden");
   document.getElementById("socialCommandModal")?.classList.add("hidden");
+  document.getElementById("userAuthModal")?.classList.add("hidden");
+  document.getElementById("cvBuilderModal")?.classList.add("hidden");
   document.body.style.overflow = "";
 }
 
@@ -4956,7 +4962,7 @@ function initAdminDashboard() {
         .forEach((b) => b.classList.remove("active"));
       tabBtn.classList.add("active");
       const target = tabBtn.getAttribute("data-admin-tab");
-      ["approvals", "portals", "news", "social", "agencies", "features"].forEach((key) => {
+      ["approvals", "portals", "news", "social", "agencies", "features", "billing"].forEach((key) => {
         document
           .getElementById(`adminPanel-${key}`)
           ?.classList.toggle("hidden", key !== target);
@@ -4967,6 +4973,8 @@ function initAdminDashboard() {
         renderVerifiedAgencyDirectory(
           document.getElementById("agencyDirectoryFilterInput")?.value || ""
         );
+      } else if (target === "billing" && typeof window.renderAdminBillingTab === "function") {
+        window.renderAdminBillingTab();
       }
     });
   });
